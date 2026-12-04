@@ -1,40 +1,468 @@
 <!doctype html>
 <html lang="ms">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Songket Moden · Jemputan by Zu</title>
-<link rel="stylesheet" href="../../style.css">
-<script src="invitation.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Songket Moden · Jemputan by Zu</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="cover.css">
+  <script src="invitation.js" defer></script>
+
+  <style>
+    .songket-cover {
+      overflow-x: clip;
+    }
+
+    .songket-rail {
+      grid-row: 1;
+      min-width: 0;
+    }
+
+    .songket-rail-left { grid-column: 1; }
+    .songket-rail-right { grid-column: 3; }
+
+    .songket-rail .songket-band {
+      position: sticky;
+      inset: auto;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+    }
+
+    .songket-content {
+      grid-area: 1 / 2;
+      align-self: stretch;
+      min-width: 0;
+      padding: 0;
+    }
+
+    .songket-page {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: clamp(2rem, 6vw, 4rem) .75rem;
+    }
+
+    /* Keep the floral frame the same width as before. */
+    .songket-opening .songket-floral-frame {
+      flex-shrink: 0;
+    }
+
+    .songket-panel {
+      width: min(100%, 28rem);
+      padding: clamp(1rem, 4vw, 2rem);
+      background: #fffdf5;
+      color: #35121e;
+      border: 4px double #ad8148;
+      box-shadow: 0 5px 18px #35121e4d;
+      overflow-wrap: anywhere;
+    }
+
+    .songket-panel h2 {
+      margin: 0 0 .75rem;
+      font-size: clamp(1.55rem, 5vw, 2.35rem);
+    }
+
+    .songket-panel p {
+      margin: .6rem 0;
+    }
+
+    .songket-page-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .5rem;
+      margin-top: 1rem;
+    }
+
+    .songket-page-actions .button {
+      margin-top: 0;
+    }
+
+    .songket-next {
+      display: inline-block;
+      margin-top: 1.25rem;
+      color: #fff7ea;
+      text-underline-offset: .22em;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    /* Override .songket-page { display: flex } for inactive slides. */
+    .songket-page[hidden] {
+        display: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .songket-page.is-active {
+        animation: songket-slide-in 450ms ease-out;
+        }
+
+        @keyframes songket-slide-in {
+        from { opacity: .35; }
+        to   { opacity: 1; }
+        }
+    }
+  </style>
 </head>
+
 <body>
-<header class="bar"><a class="brand" href="../../">Jemputan <em>by Zu</em></a><span id="demo-label">Demo</span></header>
-<main>
-<section class="cover">
-<div class="weave" aria-hidden="true"></div>
-<div class="cover-content">
-<p class="eyebrow">WALIMATULURUS</p>
-<h1 class="names"><span id="bride"></span><i>&amp;</i><span id="groom"></span></h1>
-<span class="diamond" aria-hidden="true">❖</span>
-<p><time id="date"></time><br><span id="city"></span></p>
-<a class="button" href="#jemputan">Lihat Butiran Majlis</a>
-</div>
-<div class="weave" aria-hidden="true"></div>
-</section>
-<section class="details" id="jemputan">
-<h2>Jemputan</h2>
-<p>Dengan sukacitanya kami menjemput anda ke majlis perkahwinan kami.</p>
-<p lang="en">We warmly invite you to celebrate our wedding with us.</p>
-<h3>Butiran Majlis</h3>
-<p><strong id="venue"></strong><br><span id="time"></span></p>
-<div class="actions">
-<a class="button" id="maps">Google Maps</a>
-<a class="button" id="waze">Waze</a>
-<a class="button" id="rsvp" hidden>RSVP WhatsApp</a>
-</div>
-<p id="demo-note">Ini contoh jemputan. Butang RSVP WhatsApp tersedia pada jemputan pelanggan.</p>
-</section>
-</main>
-<footer><a href="../../">Kembali ke koleksi</a></footer>
+  <main class="songket-cover">
+    <div class="songket-frame">
+      <div class="songket-rail songket-rail-left" aria-hidden="true">
+        <div class="songket-band"></div>
+      </div>
+
+      <div class="songket-content">
+        <section class="songket-page songket-opening" id="pembuka" aria-labelledby="couple">
+          <div class="songket-floral-frame">
+            <div class="songket-flowers" aria-hidden="true">
+              <img class="songket-flower" src="batikleaf2.png" alt=""
+                   style="--x: 77%; --y: -8%; --size: 58%; --angle: 7deg;">
+              <img class="songket-flower" src="batiksmall2.png" alt=""
+                   style="--x: 42%; --y: -4%; --size: 36%; --angle: 21deg;">
+              <img class="songket-flower" src="batikleaf1.png" alt=""
+                   style="--x: 102%; --y: 14%; --size: 58%; --angle: 18deg;">
+              <img class="songket-flower" src="batikleaf2.png" alt=""
+                   style="--x: 8%; --y: 6%; --size: 45%; --flip: -1;">
+              <img class="songket-flower" src="batiksmall1.png" alt=""
+                   style="--x: 4%; --y: 8%; --size: 33%; --flip: -1; --angle: -26deg;">
+              <img class="songket-flower" src="batikleaf1.png" alt=""
+                   style="--x: -6%; --y: 36%; --size: 58%; --angle: -116deg;">
+              <img class="songket-flower" src="batikleaf1.png" alt=""
+                   style="--x: -15%; --y: 96%; --size: 58%; --angle: -138deg;">
+              <img class="songket-flower" src="batikleaf2.png" alt=""
+                   style="--x: 32%; --y: 103%; --size: 61%; --angle: 85deg;">
+              <img class="songket-flower" src="batiksmall1.png" alt=""
+                   style="--x: 23%; --y: 99%; --size: 38%; --angle: 231deg;">
+              <img class="songket-flower" src="batikleaf1.png" alt=""
+                   style="--x: 112%; --y: 60%; --size: 47%; --angle: -248deg;">
+              <img class="songket-flower" src="batikleaf2.png" alt=""
+                   style="--x: 107%; --y: 92%; --size: 38%; --angle: -248deg;">
+              <img class="songket-flower" src="batiksmall1.png" alt=""
+                   style="--x: 101%; --y: 92%; --size: 38%; --angle: -248deg;">
+              <img class="songket-flower" src="batikflower1.webp" alt=""
+                   style="--x: -4%; --y: -6%; --size: 74%; --angle: -12deg;">
+              <img class="songket-flower" src="batikflower3.webp" alt=""
+                   style="--x: 115%; --y: 45%; --size: 71%; --angle: 14deg;">
+              <img class="songket-flower" src="batikflower3.webp" alt=""
+                   style="--x: 45%; --y: 4%; --size: 75%; --flip: -1;">
+              <img class="songket-flower" src="batikflower2.webp" alt=""
+                   style="--x: -3%; --y: 58%; --size: 74%; --angle: -25deg; --flip: -1;">
+              <img class="songket-flower" src="batikflower1.webp" alt=""
+                   style="--x: 114%; --y: 98%; --size: 77%; --angle: 141deg;">
+              <img class="songket-flower" src="batikflower3.webp" alt=""
+                   style="--x: 8%; --y: 78%; --size: 66%; --angle: -68deg;">
+              <img class="songket-flower" src="batiksmall1.png" alt=""
+                   style="--x: 94%; --y: 8%; --size: 36%; --angle: 21deg;">
+            </div>
+
+            <div class="songket-card">
+              <p class="songket-heading">WALIMATULURUS</p>
+              <h1 id="couple"><span id="bride"></span><i>&amp;</i><span id="groom"></span></h1>
+
+              <div class="songket-monogram" aria-hidden="true">
+                <span id="bride-initial"></span>
+                <span class="songket-divider">❖</span>
+                <span id="groom-initial"></span>
+              </div>
+
+              <p class="songket-date">
+                <time id="date"></time>
+                <span id="city"></span>
+              </p>
+            </div>
+          </div>
+
+        </section>
+
+        <section class="songket-page songket-invitation" id="jemputan" aria-labelledby="jemputan-title">
+            <div class="songket-invitation-copy">
+                <!-- <p class="songket-bismillah" lang="ar" dir="rtl">
+                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+                </p> -->
+
+                <img class="songket-bismillah"
+                src="basmalah.png"
+                alt="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"
+                lang="ar" dir="rtl">
+
+                <!-- Replace these sample names with the hosts’ names. -->
+                <h2 id="jemputan-title" class="songket-hosts">
+                <span>Ahmad bin Hassan</span>
+                <span class="songket-hosts-amp">&amp;</span>
+                <span>Noraini binti Ismail</span>
+                </h2>
+
+                <p class="songket-invitation-message">
+                Dengan penuh rasa kesyukuran, kami menjemput
+                Dato’ / Datin / Tuan / Puan / Encik / Cik
+                ke majlis perkahwinan puteri kami.
+                </p>
+
+                <div class="songket-invitation-meta">
+                <time id="jemputan-date"></time>
+                <span id="jemputan-time"></span>
+                </div>
+
+                <p class="songket-invitation-venue">
+                <span>Bertempat di</span>
+                <strong id="jemputan-venue"></strong>
+                </p>
+            </div>
+
+        </section>
+
+        <section class="songket-page songket-venue-page" id="butiran" aria-labelledby="butiran-title">
+            <div class="songket-invitation-copy">
+                <div class="songket-event-block">
+                    <h3>Menjelang Hari Bahagia</h3>
+                    <div id="majlis-countdown" class="songket-countdown" hidden>
+                        <div><span class="flip-digit" data-unit="days">00</span>Hari</div>
+                        <div><span class="flip-digit" data-unit="hours">00</span>Jam</div>
+                        <div><span class="flip-digit" data-unit="minutes">00</span>Minit</div>
+                        <div><span class="flip-digit" data-unit="seconds">00</span>Saat</div>
+                    </div>
+                </div>
+
+                <div class="songket-event-block">
+                <h3>Lokasi Majlis</h3>
+                <p class="songket-invitation-venue">
+                    <strong id="venue"></strong>
+                </p>
+
+                <!-- Add the venue address here when confirmed. -->
+                <p>Johor Bahru, Johor</p>
+
+                <!-- Optional map preview. Set mapEmbedUrl in invitation.js. -->
+                <iframe id="venue-map-preview"
+                        class="songket-map-preview"
+                        title="Peta lokasi majlis"
+                        loading="lazy"
+                        hidden></iframe>
+
+                <div class="songket-map-links">
+                    <a class="songket-map-button" id="maps">Google Maps</a>
+                    <a class="songket-map-button" id="waze">Waze</a>
+                </div>
+                </div>
+
+                <div class="songket-event-block">
+                <h3>Atur Cara Majlis</h3>
+
+                <!-- Sample programme. Replace these with the confirmed timings. -->
+                <dl class="songket-programme">
+                    <dt>12.00 tengah hari</dt>
+                    <dd>Ketibaan tetamu</dd>
+
+                    <dt>1.00 petang</dt>
+                    <dd>Ketibaan pengantin</dd>
+
+                    <dt>1.30 petang</dt>
+                    <dd>Jamuan &amp; sesi bergambar</dd>
+                </dl>
+                </div>
+
+                <div class="songket-event-block">
+                    <h3>Kod Pakaian</h3>
+                    <ul class="songket-dress-colours" aria-label="Cadangan warna pakaian">
+                        <li style="--swatch: #e2c69a;" aria-label="Champagne" title="Champagne"></li>
+                        <li style="--swatch: #7a8054;" aria-label="Hijau zaitun" title="Hijau zaitun"></li>
+                        <li style="--swatch: #c78e97;" aria-label="Dusty rose" title="Dusty rose"></li>
+                    </ul>
+                </div>
+
+                <!-- invitation.js still fills this ID during setup. -->
+                <p id="time" hidden></p>
+            </div>
+            </section>
+
+        <section class="songket-page" id="kehadiran" aria-labelledby="kehadiran-title">
+        <div class="songket-invitation-copy songket-wishes">
+            <h2 id="kehadiran-title">Ucapan Buat Pengantin</h2>
+
+            <p class="songket-wish-hint" id="wishes-hint">
+            Leret untuk baca ucapan seterusnya ↓
+            </p>
+
+            <div class="songket-wish-stack"
+                role="region"
+                aria-labelledby="kehadiran-title"
+                aria-describedby="wishes-hint"
+                tabindex="0">
+
+            <!-- Sample wishes for the showcase. -->
+            <figure class="songket-wish">
+                <blockquote>
+                <p>Selamat pengantin baru, Alya dan Idris! Semoga bahagia hingga ke syurga.</p>
+                </blockquote>
+                <figcaption>Farah</figcaption>
+            </figure>
+
+            <figure class="songket-wish">
+                <blockquote>
+                <p>Semoga rumah tangga kalian sentiasa dilimpahi kasih sayang dan keberkatan.</p>
+                </blockquote>
+                <figcaption>Aina &amp; Hakim</figcaption>
+            </figure>
+
+            <figure class="songket-wish">
+                <blockquote>
+                <p>Selamat menempuh hidup baharu. Semoga kalian sentiasa saling menjaga dan menyayangi.</p>
+                </blockquote>
+                <figcaption>Nadia</figcaption>
+            </figure>
+            </div>
+            <div class="songket-rsvp-reminder">
+            <h3>Belum Sahkan Kehadiran?</h3>
+            <p>Sahkan kehadiran anda dan titipkan ucapan jika sudi.</p>
+
+            <a class="songket-map-button" id="rsvp" hidden>
+                Sahkan Kehadiran
+            </a>
+
+            <p id="demo-note" hidden>Pautan RSVP belum tersedia.</p>
+            </div>
+        </div>
+        </section>
+      </div>
+
+      <div class="songket-rail songket-rail-right" aria-hidden="true">
+        <div class="songket-band"></div>
+      </div>
+    </div>
+    <script>
+        (() => {
+            const stage = document.querySelector('.songket-content');
+            const slides = Array.from(stage.querySelectorAll(':scope > .songket-page'));
+            if (slides.length < 2) return;
+
+            const controls = document.createElement('div');
+            controls.className = 'songket-slideshow-controls';
+            controls.innerHTML = `
+            <button type="button" data-action="previous" aria-label="Slaid sebelumnya">
+                <span class="songket-control-arrow" aria-hidden="true">⬩➤</span>
+            </button>
+
+            <button type="button" data-action="pause" aria-label="Jeda tayangan">
+                <span class="songket-play-icon" aria-hidden="true">❚❚</span>
+            </button>
+
+            <button type="button" data-action="next" aria-label="Slaid seterusnya">
+                <span class="songket-control-arrow" aria-hidden="true">⬩➤</span>
+            </button>
+            `;
+            stage.append(controls);
+
+            const previous = controls.querySelector('[data-action="previous"]');
+            const pause = controls.querySelector('[data-action="pause"]');
+            const next = controls.querySelector('[data-action="next"]');
+
+            const openingDelay = 9000;
+            const slideDelay = 7000;
+            const lastSlide = slides.length - 1;
+            let current = 0;
+            let timer;
+            let playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            function schedule() {
+            clearTimeout(timer);
+            pause.querySelector('.songket-play-icon').textContent = playing ? '❚❚' : '▶';
+            pause.setAttribute('aria-label', playing ? 'Jeda tayangan' : 'Sambung tayangan');
+            pause.disabled = current === lastSlide;
+
+            if (playing && current < lastSlide) {
+                timer = setTimeout(
+                () => showSlide(current + 1),
+                current === 0 ? openingDelay : slideDelay
+                );
+            }
+            }
+
+            function showSlide(index, moveFocus = false) {
+            current = index;
+            slides.forEach((slide, position) => {
+                const active = position === current;
+                slide.hidden = !active;
+                slide.classList.toggle('is-active', active);
+            });
+
+            if (current === lastSlide) playing = false;
+
+            previous.disabled = current === 0;
+            next.disabled = current === lastSlide;
+
+            const isInfoSlide = slides[current].matches('#jemputan, #butiran');
+            pause.hidden = isInfoSlide;
+
+            if (isInfoSlide) {
+            playing = false;
+            }
+            schedule();
+
+            if (moveFocus) {
+                slides[current].tabIndex = -1;
+                slides[current].focus({ preventScroll: true });
+            }
+            }
+
+            previous.addEventListener('click', () => {
+            playing = false;
+            showSlide(current - 1, true);
+            });
+
+            next.addEventListener('click', () => {
+            playing = false;
+            showSlide(current + 1, true);
+            });
+
+            pause.addEventListener('click', () => {
+            playing = !playing;
+            schedule();
+            });
+
+            stage.addEventListener('click', (event) => {
+            const link = event.target.closest('a[href^="#"]');
+            if (!link) return;
+
+            const target = slides.findIndex(slide => '#' + slide.id === link.hash);
+            if (target === -1) return;
+
+            event.preventDefault();
+            playing = false;
+            showSlide(target, true);
+            });
+
+            // Pause when someone tabs into a slide to read or use its links.
+            stage.addEventListener('focusin', (event) => {
+            if (event.target.closest('.songket-page') && playing) {
+                playing = false;
+                schedule();
+            }
+            });
+
+            showSlide(0);
+        })();
+    </script>
+  </main>
+
+  <a class="songket-home" href="../../" aria-label="Kembali ke koleksi"
+    title="Kembali ke koleksi">
+    <svg width="23" height="23" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <path d="m3 10 9-7 9 7M5 9v12h14V9M10 21v-7h4v7"/>
+    </svg>
+    </a>
 </body>
 </html>
