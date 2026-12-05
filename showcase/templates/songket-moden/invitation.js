@@ -13,7 +13,14 @@ const invitation = {
   startTime: '12:00', // Actual start time in Malaysia, in 24-hour format
   mapEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.147371459977!2d103.56646281744385!3d1.658279800000021!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31da79b7e8028c21%3A0xb6caa871af6d8893!2sThe%20Gem%20Event%20Space%20Kulai!5e0!3m2!1sen!2smy!4v1796450906719!5m2!1sen!2smy',
   wazeUrl: 'https://waze.com/ul/hw239kvb7y',
-  rsvpFormUrl: 'https://www.lipsum.com/', // Paste your guest-facing Google Form link between the quotes.
+  rsvpFormUrl: 'https://www.lipsum.com/', 
+  endTime: '16:00',
+  youtubeVideoId: 'UZfw4XOmWcA', // For youtube.com/watch?v=VIDEO_ID, paste VIDEO_ID here
+  contacts: [
+    { name: 'Haironnine', phone: '+60111111111' },
+    { name: 'Maznida', phone: '+60111111112' },
+    { name: 'Mahathir', phone: '+60111111113' },
+  ],
 };
 
 const date = document.getElementById('date');
@@ -215,3 +222,165 @@ showVenueMap(mapSources.google ? 'google' : 'waze');
     window.setTimeout(() => flower.classList.remove('is-tapped'), 350);
   });
 })();
+
+(() => {
+  const nav = document.querySelector('.songket-quick-nav');
+  const dialog = document.querySelector('.songket-quick-dialog');
+  const title = document.getElementById('quick-title');
+  const panels = dialog.querySelectorAll('[id^="quick-"][hidden]:scope > *');
+  const player = document.getElementById('quick-player');
+  const musicNote = document.getElementById('quick-music-note');
+  const videoId = invitation.youtubeVideoId.trim();
+  if (/^[\w-]{11}$/.test(videoId)) {
+  player.src =
+    `https://www.youtube-nocookie.com/embed/${videoId}` +
+    `?autoplay=1&playsinline=1&loop=1&playlist=${videoId}`;
+
+  player.hidden = false;
+  musicNote.hidden = true;
+}
+
+  const panelButtons = nav.querySelectorAll('[data-panel]');
+let activeButton = null;
+
+function closeQuickPanel() {
+  if (!activeButton) return;
+
+  activeButton.setAttribute('aria-expanded', 'false');
+  dialog.classList.remove('is-open');
+  activeButton = null;
+}
+
+for (const button of panelButtons) {
+  button.addEventListener('click', () => {
+    const wasOpen = activeButton === button;
+    closeQuickPanel();
+    if (wasOpen) return;
+
+    for (const panel of dialog.querySelectorAll(':scope > div')) {
+      panel.hidden = panel.id !== button.dataset.panel;
+    }
+
+    title.textContent = button.textContent.trim();
+    button.setAttribute('aria-expanded', 'true');
+    dialog.classList.add('is-open');
+    activeButton = button;
+  });
+}
+
+document.addEventListener('click', (event) => {
+  if (activeButton && !dialog.contains(event.target) && !nav.contains(event.target)) {
+    closeQuickPanel();
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && activeButton) {
+    activeButton.focus();
+    closeQuickPanel();
+  }
+});
+
+  document.getElementById('quick-venue').textContent = invitation.venue;
+
+const contactButton = document.getElementById('quick-contact');
+const contactList = document.getElementById('quick-contact-list');
+
+for (const { name, phone } of invitation.contacts) {
+  const number = phone.replace(/\D/g, '');
+  if (!number) continue;
+
+  const row = document.createElement('li');
+  const label = document.createElement('span');
+  label.textContent = name;
+
+  const whatsapp = document.createElement('a');
+  whatsapp.className = 'songket-map-button';
+  whatsapp.href = `https://wa.me/${number}`;
+  whatsapp.target = '_blank';
+  whatsapp.rel = 'noopener noreferrer';
+  whatsapp.textContent = 'WhatsApp';
+  whatsapp.setAttribute('aria-label', `WhatsApp ${name}`);
+
+  const call = document.createElement('a');
+  call.className = 'songket-map-button';
+  call.href = `tel:+${number}`;
+  call.textContent = 'Telefon';
+  call.setAttribute('aria-label', `Telefon ${name}`);
+
+  row.append(label, whatsapp, call);
+  contactList.append(row);
+}
+
+contactButton.hidden = contactList.children.length === 0;
+
+  const quickRsvp = document.getElementById('quick-rsvp');
+  if (rsvpFormUrl) {
+    quickRsvp.href = rsvpFormUrl;
+    quickRsvp.target = '_blank';
+    quickRsvp.rel = 'noopener noreferrer';
+    quickRsvp.hidden = false;
+  }
+
+  function calendarTimestamp(value) {
+    return new Date(value).toISOString().replace(/[-:]|\.\d{3}/g, '');
+  }
+
+  const eventTitle = `Walimatulurus ${invitation.bride} & ${invitation.groom}`;
+  const start = calendarTimestamp(`${invitation.date}T${invitation.startTime}:00+08:00`);
+  const end = calendarTimestamp(`${invitation.date}T${invitation.endTime}:00+08:00`);
+
+  const calendarParams = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: eventTitle,
+    dates: `${start}/${end}`,
+    location: invitation.venue,
+    ctz: 'Asia/Kuala_Lumpur'
+  });
+  document.getElementById('quick-google-calendar').href =
+    `https://calendar.google.com/calendar/render?${calendarParams}`;
+
+  function escapeCalendarText(value) {
+    return value.replace(/\\/g, '\\\\')
+      .replace(/\r?\n/g, '\\n')
+      .replace(/[,;]/g, '\\$&');
+  }
+
+  const calendarFile = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Jemputan by Zu//Songket Moden//MS',
+    'BEGIN:VEVENT',
+    `UID:${encodeURIComponent(eventTitle)}-${start}@jemputan-by-zu`,
+    `DTSTAMP:${calendarTimestamp(Date.now())}`,
+    `DTSTART:${start}`,
+    `DTEND:${end}`,
+    `SUMMARY:${escapeCalendarText(eventTitle)}`,
+    `LOCATION:${escapeCalendarText(invitation.venue)}`,
+    'END:VEVENT',
+    'END:VCALENDAR',
+    ''
+  ].join('\r\n');
+
+  document.getElementById('quick-calendar-file').href = URL.createObjectURL(
+    new Blob([calendarFile], { type: 'text/calendar;charset=utf-8' })
+  );
+})();
+
+const buttonIcons = [
+  ['#maps', 'fa-map-marker'],
+  ['#waze', 'fa-location-arrow'],
+  ['#quick-contact-list a[href^="https://wa.me/"]', 'fa-whatsapp'],
+  ['#quick-contact-list a[href^="tel:"]', 'fa-phone'],
+  ['#quick-calendar-file', 'fa-apple'],
+  ['#quick-google-calendar', 'fa-calendar'],
+];
+
+for (const [selector, iconClass] of buttonIcons) {
+  for (const link of document.querySelectorAll(selector)) {
+    link.insertAdjacentHTML(
+      'afterbegin',
+      `<i class="fa ${iconClass} songket-action-icon" aria-hidden="true"></i>`
+    );
+  }
+}

@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="cover.css">
   <script src="invitation.js" defer></script>
-
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <style>
     .songket-cover {
       overflow-x: clip;
@@ -116,7 +116,7 @@
   </style>
 </head>
 
-<body>
+<body class="songket-invitation-page">
   <main class="songket-cover">
     <div class="songket-frame">
       <div class="songket-rail songket-rail-left" aria-hidden="true">
@@ -287,10 +287,10 @@
                           title="Peta lokasi majlis"
                           hidden></iframe>
 
-                  <div class="songket-map-links">
+                  <!-- <div class="songket-map-links">
                     <a class="songket-map-button" id="maps">Buka Google Maps</a>
                     <a class="songket-map-button" id="waze">Buka Waze</a>
-                  </div>
+                  </div> -->
                 </div>
 
                 
@@ -529,6 +529,75 @@
             showSlide(0);
         })();
     </script>
+
+    <nav class="songket-quick-nav" aria-label="Pautan pantas jemputan">
+      <button type="button" data-panel="quick-music" aria-controls="songket-quick-panel" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+        Muzik
+      </button>
+
+      <button type="button" data-panel="quick-calendar" aria-controls="songket-quick-panel" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>
+        Kalendar
+      </button>
+
+      <button type="button" data-panel="quick-location" aria-controls="songket-quick-panel" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Lokasi
+      </button>
+
+      <button type="button" id="quick-contact" data-panel="quick-contact-panel"
+        aria-controls="songket-quick-panel" aria-expanded="false" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="4" y="3" width="16" height="18" rx="2"/>
+          <circle cx="12" cy="9" r="2.5"/>
+          <path d="M8 17v-1a4 4 0 0 1 8 0v1"/>
+        </svg>
+        Hubungi
+      </button>
+
+      <a id="quick-rsvp" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        RSVP
+      </a>
+    </nav>
+
+    <div id="songket-quick-panel"
+     class="songket-quick-dialog"
+     role="region"
+     aria-labelledby="quick-title">
+      <h2 id="quick-title"></h2>
+
+      <div id="quick-music" hidden>
+        <iframe id="quick-player"
+                title="Video muzik majlis"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowfullscreen
+                hidden></iframe>
+        <p id="quick-music-note">Video muzik belum tersedia.</p>
+      </div>
+
+      <div id="quick-calendar" hidden>
+        <a class="songket-map-button" id="quick-calendar-file"
+          download="walimatulurus.ics">Apple Calendar</a>
+
+        <a class="songket-map-button" id="quick-google-calendar"
+          target="_blank" rel="noopener noreferrer">Google Calendar</a>
+      </div>
+
+      <div id="quick-location" hidden>
+        <p id="quick-venue"></p>
+        <a class="songket-map-button" id="maps"
+          target="_blank" rel="noopener noreferrer">Google Maps</a>
+        <a class="songket-map-button" id="waze"
+          target="_blank" rel="noopener noreferrer">Waze</a>
+      </div>
+
+      <div id="quick-contact-panel" hidden>
+        <ul id="quick-contact-list" class="songket-contact-list"></ul>
+      </div>
+    </div>
+
   </main>
 
   <a class="songket-home" href="../../" aria-label="Kembali ke koleksi"

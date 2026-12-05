@@ -904,3 +904,237 @@
     transform: translateY(0);
   }
 }
+
+:root {
+  --songket-quick-nav-height: 64px;
+}
+
+body.songket-invitation-page {
+  --quick-bar-space: calc(
+    var(--songket-quick-nav-height) + env(safe-area-inset-bottom, 0px)
+  );
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #4e202c;
+}
+
+.songket-invitation-page > main {
+  box-sizing: border-box;
+  height: calc(100% - var(--quick-bar-space));
+  padding-bottom: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+.songket-invitation-page .songket-frame {
+  box-sizing: border-box;
+  min-height: calc(100vh - var(--quick-bar-space));
+  min-height: calc(100dvh - var(--quick-bar-space));
+}
+
+.songket-invitation-page .songket-quick-nav {
+  height: var(--quick-bar-space);
+}
+
+.songket-invitation-page .songket-quick-dialog {
+  bottom: calc(var(--quick-bar-space) + 8px);
+  width: min(calc(100% - 24px), 480px);
+  max-height: calc(100dvh - var(--quick-bar-space) - 24px);
+  padding: 16px;
+}
+
+.songket-invitation-page .songket-quick-dialog h2 {
+  margin: 0 0 12px;
+  font-size: clamp(24px, 5vw, 32px);
+}
+
+.songket-quick-nav,
+.songket-quick-dialog {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: #fff7ea;
+}
+
+.songket-quick-nav {
+  position: fixed;
+  z-index: 11;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  display: flex;
+  width: min(100%, 656px);
+  min-height: calc(var(--songket-quick-nav-height) + env(safe-area-inset-bottom, 0px));
+  box-sizing: border-box;
+  padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid #ad8148;
+  background: #591d2e;
+}
+
+.songket-quick-nav > * {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 48px;
+  padding: 2px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 600 .93rem/1.1 inherit;
+  font-family: inherit;
+  font-size: .93rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.songket-quick-nav svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: #ddbd86;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.songket-quick-nav > :hover,
+.songket-quick-nav > :focus-visible {
+  background: #fff7ea18;
+}
+
+.songket-quick-nav [hidden],
+.songket-quick-dialog [hidden] {
+  display: none;
+}
+
+.songket-quick-dialog {
+  box-sizing: border-box;
+  width: min(calc(100% - 2rem), 28rem);
+  padding: 1.5rem;
+  border: 1px solid #ad8148;
+  border-radius: 12px;
+  background: #35121e;
+  text-align: center;
+}
+
+.songket-quick-dialog::backdrop {
+  background: #0008;
+}
+
+.songket-quick-dialog h2 {
+  margin: 0 0 1rem;
+  color: #ddbd86;
+  font-family: inherit;
+}
+
+.songket-quick-close {
+  position: absolute;
+  top: .25rem;
+  right: .25rem;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.songket-quick-dialog .songket-map-button {
+  display: inline-block;
+  margin: .2rem;
+}
+
+#quick-player:not([hidden]) {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+/* Keep the slide controls and Home above the shortcut bar. */
+.songket-slideshow-controls,
+.songket-home {
+  bottom: calc(var(--songket-quick-nav-height) + 10px + env(safe-area-inset-bottom, 0px));
+}
+
+.songket-contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.songket-contact-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: .5rem;
+  padding: .65rem 0;
+  text-align: left;
+}
+
+.songket-contact-list li + li {
+  border-top: 1px solid #ad814855;
+}
+
+.songket-contact-list span {
+  overflow-wrap: anywhere;
+}
+
+.songket-contact-list .songket-map-button {
+  margin: 0;
+}
+
+.songket-quick-dialog {
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  bottom: calc(var(--songket-quick-nav-height) + env(safe-area-inset-bottom, 0px) + 8px);
+  width: min(calc(100% - 1.5rem), 35rem);
+  max-height: calc(100dvh - var(--songket-quick-nav-height) - env(safe-area-inset-bottom, 0px) - 2rem);
+  margin: 0;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px #0005;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition: opacity .2s ease, transform .2s ease, visibility .2s;
+}
+
+.songket-quick-dialog.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+.songket-quick-nav [aria-expanded="true"] {
+  background: #fff7ea18;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .songket-quick-dialog {
+    transition: none;
+  }
+}
+
+.songket-quick-dialog .songket-map-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+}
+
+.songket-action-icon {
+  color: #ddbd86;
+  font-size: 1em;
+  width: 1.1em;
+  flex: 0 0 1.1em;
+  text-align: center;
+}
