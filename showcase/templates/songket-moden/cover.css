@@ -617,13 +617,36 @@
   .songket-flower:nth-child(4n)     { --bloom-delay: 540ms; }
 }
 
+.songket-flowers {
+  z-index: 0;
+}
+
+.songket-card {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #pembuka.is-active .songket-flower {
+    animation: songket-bloom 2.4s ease-out var(--bloom-delay, 0ms) backwards;
+  }
+
+  .songket-flower:nth-child(4n + 2) { --bloom-delay: 180ms; }
+  .songket-flower:nth-child(4n + 3) { --bloom-delay: 360ms; }
+  .songket-flower:nth-child(4n)     { --bloom-delay: 540ms; }
+
+  #pembuka.is-active .songket-flower.is-swaying {
+    animation: songket-tap-sway 700ms ease-in-out;
+  }
+}
+
 @keyframes songket-bloom {
   from {
     opacity: 0;
     transform: translate(-50%, -50%)
                rotate(var(--angle, 0deg))
                scaleX(var(--flip, 1))
-               scale(0.45);
+               scale(.45);
   }
 
   to {
@@ -632,6 +655,20 @@
                rotate(var(--angle, 0deg))
                scaleX(var(--flip, 1))
                scale(1);
+  }
+}
+
+@keyframes songket-tap-sway {
+  0%, 100% {
+    transform: translate(-50%, -50%)
+               rotate(var(--angle, 0deg))
+               scaleX(var(--flip, 1));
+  }
+
+  45% {
+    transform: translate(-50%, -50%)
+               rotate(calc(var(--angle, 0deg) + 7deg))
+               scaleX(var(--flip, 1));
   }
 }
 
@@ -645,5 +682,11 @@
     transform: translate(-50%, -50%)
                rotate(calc(var(--angle, 0deg) + 6deg))
                scaleX(var(--flip, 1));
+  }
+}
+
+@media (any-pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .songket-flower {
+    pointer-events: auto;
   }
 }

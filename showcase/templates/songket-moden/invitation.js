@@ -154,3 +154,20 @@ if (mapPreview && invitation.mapEmbedUrl) {
 
   syncWishScroll();
 })();
+
+(() => {
+  const opening = document.getElementById('pembuka');
+  if (!opening) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  opening.addEventListener('pointerup', (event) => {
+    if (event.pointerType !== 'touch' || reducedMotion.matches) return;
+
+    const flower = event.target.closest('.songket-flower');
+    if (!flower || flower.classList.contains('is-swaying')) return;
+
+    flower.classList.add('is-swaying');
+    window.setTimeout(() => flower.classList.remove('is-swaying'), 700);
+  });
+})();
