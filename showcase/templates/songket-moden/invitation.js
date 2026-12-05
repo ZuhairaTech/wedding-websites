@@ -26,9 +26,11 @@ date.textContent = new Intl.DateTimeFormat('ms-MY', {
   timeZone: 'Asia/Kuala_Lumpur',
 }).format(new Date(invitation.date));
 
-for (const field of ['bride', 'groom', 'city', 'venue', 'time']) {
+for (const field of ['bride', 'groom', 'venue', 'time']) {
   document.getElementById(field).textContent = invitation[field];
 }
+
+document.getElementById('cover-venue').textContent = invitation.venue;
 
 for (const person of ['bride', 'groom']) {
   const [initial = ''] = invitation[person].trim().normalize();

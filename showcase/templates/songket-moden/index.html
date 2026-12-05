@@ -208,7 +208,7 @@
 
               <p class="songket-date">
                 <time id="date"></time>
-                <span id="city"></span>
+                <span id="cover-venue"></span>
               </p>
             </div>
           </div>
@@ -361,10 +361,6 @@
         <div class="songket-invitation-copy songket-wishes">
             <h2 id="kehadiran-title">Sepatah Kata, Seuntai Doa</h2>
 
-            <p class="songket-wish-hint" id="wishes-hint">
-            Leret untuk baca ucapan seterusnya ↓
-            </p>
-
             <div class="songket-wish-stack"
                 role="region"
                 aria-labelledby="kehadiran-title"
@@ -449,8 +445,8 @@
             const pause = controls.querySelector('[data-action="pause"]');
             const next = controls.querySelector('[data-action="next"]');
 
-            const openingDelay = 9000;
-            const slideDelay = 7000;
+            const openingDelay = 6000; // Give the flowers time to bloom.
+            const slideDelay = 5500;   // Welcome and other short slides.
             const lastSlide = slides.length - 1;
             let current = 0;
             let timer;
@@ -463,10 +459,13 @@
             pause.disabled = current === lastSlide;
 
             if (playing && current < lastSlide) {
-                timer = setTimeout(
-                () => showSlide(current + 1),
-                current === 0 ? openingDelay : slideDelay
-                );
+              const slide = slides[current];
+              const customDelay = Number(slide.dataset.duration);
+              const delay = customDelay > 0
+                ? customDelay
+                : current === 0 ? openingDelay : slideDelay;
+
+              timer = window.setTimeout(() => showSlide(current + 1), delay);
             }
             }
 
@@ -483,12 +482,6 @@
             previous.disabled = current === 0;
             next.disabled = current === lastSlide;
 
-            const isInfoSlide = slides[current].matches('#jemputan, #butiran');
-            pause.hidden = isInfoSlide;
-
-            if (isInfoSlide) {
-            playing = false;
-            }
             schedule();
 
             if (moveFocus) {
@@ -524,12 +517,13 @@
             showSlide(target, true);
             });
 
-            // Pause when someone tabs into a slide to read or use its links.
             stage.addEventListener('focusin', (event) => {
-            if (event.target.closest('.songket-page') && playing) {
+              const slide = event.target.closest('.songket-page');
+
+              if (slide && event.target !== slide && playing) {
                 playing = false;
                 schedule();
-            }
+              }
             });
 
             showSlide(0);

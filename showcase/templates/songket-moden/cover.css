@@ -635,12 +635,15 @@
 }
 
 .songket-wish-stack {
-  height: clamp(10rem, 28svh, 14rem);
+  height: auto;
+  max-height: 16rem;
   overflow-y: auto;
-  overscroll-behavior-y: contain;
+  padding: 0 .65rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
   scrollbar-width: thin;
-  scrollbar-color: #ad8148 #35121e;
-  border-radius: 5px;
+  scrollbar-color: #ad8148 transparent;
 }
 
 .songket-wish-stack:focus-visible {
@@ -649,26 +652,37 @@
 }
 
 .songket-wish-stack .songket-wish {
-  position: sticky;
-  top: 0;
-  box-sizing: border-box;
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  margin: 0 0 .65rem;
-  padding: 1rem;
-  border: 1px solid #ad8148;
-  border-radius: 5px;
-  background: #491a2b;
+  position: static;
+  display: block;
+  min-height: 0;
+  margin: 0;
+  padding: .65rem .15rem .8rem;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
 }
 
-.songket-wish-stack .songket-wish:nth-child(even) {
-  background: #62263a;
+.songket-wish-stack blockquote,
+.songket-wish-stack blockquote p {
+  margin: 0;
 }
 
-.songket-wish-stack .songket-wish:last-child {
-  margin-bottom: 0;
+.songket-wish-stack blockquote {
+  color: #fff7ea;
+  font-size: clamp(1rem, 3.2vw, 1.12rem);
+  font-style: normal;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.songket-wish-stack figcaption {
+  margin-top: .25rem;
+  color: #ddbd86;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
 }
 
 @media (max-width: 520px) {
@@ -865,4 +879,28 @@
 .songket-photo-preview a:focus-visible {
   outline: 2px solid #ddbd86;
   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .songket-page.is-active .songket-invitation-copy > :not([hidden]) {
+    animation: songket-item-in .5s ease-out var(--item-delay, 0s) backwards;
+  }
+
+  .songket-invitation-copy > :nth-child(2) { --item-delay: .35s; }
+  .songket-invitation-copy > :nth-child(3) { --item-delay: .70s; }
+  .songket-invitation-copy > :nth-child(4) { --item-delay: 1.05s; }
+  .songket-invitation-copy > :nth-child(5) { --item-delay: 1.40s; }
+  .songket-invitation-copy > :nth-child(n + 6) { --item-delay: 1.75s; }
+}
+
+@keyframes songket-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
