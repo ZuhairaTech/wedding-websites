@@ -265,27 +265,43 @@
                 </div>
 
                 <div class="songket-event-block">
-                <h3>Lokasi Majlis</h3>
-                <p class="songket-invitation-venue">
+                  <h3>Lokasi Majlis</h3>
+
+                  <p class="songket-invitation-venue">
                     <strong id="venue"></strong>
-                </p>
+                  </p>
 
-                <!-- Add the venue address here when confirmed. -->
-                <p>Johor Bahru, Johor</p>
+                  <div class="songket-map-picker" role="group" aria-label="Pilih paparan peta">
+                    <button type="button" data-map="google"
+                            aria-pressed="false" aria-controls="venue-map-preview">
+                      Google Maps
+                    </button>
+                    <button type="button" data-map="waze"
+                            aria-pressed="false" aria-controls="venue-map-preview">
+                      Waze
+                    </button>
+                  </div>
 
-                <!-- Optional map preview. Set mapEmbedUrl in invitation.js. -->
-                <iframe id="venue-map-preview"
-                        class="songket-map-preview"
-                        title="Peta lokasi majlis"
-                        loading="lazy"
-                        hidden></iframe>
+                  <iframe id="venue-map-preview"
+                          class="songket-map-preview"
+                          title="Peta lokasi majlis"
+                          hidden></iframe>
 
-                <div class="songket-map-links">
-                    <a class="songket-map-button" id="maps">Google Maps</a>
-                    <a class="songket-map-button" id="waze">Waze</a>
+                  <div class="songket-map-links">
+                    <a class="songket-map-button" id="maps">Buka Google Maps</a>
+                    <a class="songket-map-button" id="waze">Buka Waze</a>
+                  </div>
                 </div>
-                </div>
 
+                
+
+                <!-- invitation.js still fills this ID during setup. -->
+                <p id="time" hidden></p>
+            </div>
+            </section>
+
+        <section class="songket-page songket-venue-page" id="butiran" aria-labelledby="butiran-title">
+            <div class="songket-invitation-copy">
                 <div class="songket-event-block">
                 <h3>Atur Cara Majlis</h3>
 
@@ -303,7 +319,7 @@
                 </div>
 
                 <div class="songket-event-block">
-                    <h3>Kod Pakaian</h3>
+                    <h3>Rona Pilihan</h3>
                     <ul class="songket-dress-colours" aria-label="Cadangan warna pakaian">
                         <li style="--swatch: #e2c69a;" aria-label="Champagne" title="Champagne"></li>
                         <li style="--swatch: #7a8054;" aria-label="Hijau zaitun" title="Hijau zaitun"></li>
@@ -311,14 +327,39 @@
                     </ul>
                 </div>
 
+                <div class="songket-event-block">
+                  <h3 id="potret-title">Seindah Kenangan</h3>
+
+                  <div class="songket-photo-preview" role="group" aria-labelledby="potret-title">
+                    <a href="gallery/potret-1.jpg" target="_blank" rel="noopener"
+                      aria-label="Buka potret pengantin pertama">
+                      <img src="gallery/potret-1.jpg" alt="Potret pertama pasangan pengantin"
+                          width="400" height="500" loading="lazy">
+                    </a>
+
+                    <a href="gallery/potret-2.jpg" target="_blank" rel="noopener"
+                      aria-label="Buka potret pengantin kedua">
+                      <img src="gallery/potret-2.jpg" alt="Potret kedua pasangan pengantin"
+                          width="400" height="500" loading="lazy">
+                    </a>
+
+                    <a href="gallery/potret-3.jpg" target="_blank" rel="noopener"
+                      aria-label="Buka potret pengantin ketiga">
+                      <img src="gallery/potret-3.jpg" alt="Potret ketiga pasangan pengantin"
+                          width="400" height="500" loading="lazy">
+                    </a>
+                  </div>
+                </div>
+
                 <!-- invitation.js still fills this ID during setup. -->
                 <p id="time" hidden></p>
             </div>
             </section>
 
+
         <section class="songket-page" id="kehadiran" aria-labelledby="kehadiran-title">
         <div class="songket-invitation-copy songket-wishes">
-            <h2 id="kehadiran-title">Ucapan Buat Pengantin</h2>
+            <h2 id="kehadiran-title">Sepatah Kata, Seuntai Doa</h2>
 
             <p class="songket-wish-hint" id="wishes-hint">
             Leret untuk baca ucapan seterusnya ↓
@@ -353,14 +394,25 @@
             </figure>
             </div>
             <div class="songket-rsvp-reminder">
-            <h3>Belum Sahkan Kehadiran?</h3>
-            <p>Sahkan kehadiran anda dan titipkan ucapan jika sudi.</p>
-
-            <a class="songket-map-button" id="rsvp" hidden>
-                Sahkan Kehadiran
+             <a class="songket-rsvp-link" id="rsvp"
+              aria-label="Sahkan kehadiran dan titipkan ucapan">
+              <img class="songket-rsvp-art"
+                  src="rsvp.png"
+                  alt=""
+                  width="1200"
+                  height="900">
             </a>
 
-            <p id="demo-note" hidden>Pautan RSVP belum tersedia.</p>
+              <div class="songket-rsvp-copy">
+                <h3>Belum Sahkan Kehadiran?</h3>
+                <p>Sahkan kehadiran anda dan titipkan ucapan jika sudi.</p>
+
+                <a class="songket-map-button" id="rsvp" hidden>
+                  Sahkan Kehadiran
+                </a>
+
+                <p id="demo-note" hidden>Pautan RSVP belum tersedia.</p>
+              </div>
             </div>
         </div>
         </section>

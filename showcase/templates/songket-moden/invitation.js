@@ -4,13 +4,16 @@ const invitation = {
   bride: 'Alya',
   groom: 'Idris',
   date: '2027-06-19',
-  city: 'Johor Bahru',
-  venue: 'Johor Bahru, Johor',
+  city: 'Kulai',
+  venue: 'The Gem Event Space Kulai',
   time: '12:00 tengah hari – 4:00 petang',
-  mapQuery: 'Johor Bahru, Johor',
+  mapQuery: 'The Gem Event Space Kulai, Kulai, Johor',
+  venueLat: 1.65823,
+  venueLng: 103.56874,
   startTime: '12:00', // Actual start time in Malaysia, in 24-hour format
-  mapEmbedUrl: '',    // Paste your map iframe's src URL here, if you want a preview
-  whatsapp: '', // International format without +, e.g. 60 followed by the mobile number without its initial 0.
+  mapEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.147371459977!2d103.56646281744385!3d1.658279800000021!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31da79b7e8028c21%3A0xb6caa871af6d8893!2sThe%20Gem%20Event%20Space%20Kulai!5e0!3m2!1sen!2smy!4v1796450906719!5m2!1sen!2smy',
+  wazeUrl: 'https://waze.com/ul/hw239kvb7y',
+  rsvpFormUrl: 'https://www.lipsum.com/', // Paste your guest-facing Google Form link between the quotes.
 };
 
 const date = document.getElementById('date');
@@ -35,16 +38,19 @@ for (const person of ['bride', 'groom']) {
 document.title = invitation.bride + ' & ' + invitation.groom + ' · Walimatulurus';
 const locationQuery = encodeURIComponent(invitation.mapQuery);
 document.getElementById('maps').href = 'https://www.google.com/maps/search/?api=1&query=' + locationQuery;
-document.getElementById('waze').href = 'https://www.waze.com/ul?q=' + locationQuery + '&navigate=yes';
-document.getElementById('demo-note').hidden = !invitation.demo;
+document.getElementById('waze').href = invitation.wazeUrl ||
+  `https://www.waze.com/ul?q=${locationQuery}&navigate=yes`;
+const rsvp = document.getElementById('rsvp');
+const rsvpNote = document.getElementById('demo-note');
+const rsvpFormUrl = invitation.rsvpFormUrl.trim();
 
-if (!invitation.demo && /^\d{8,15}$/.test(invitation.whatsapp)) {
-  const rsvp = document.getElementById('rsvp');
-  const message = 'Assalamualaikum, saya ingin sahkan kehadiran ke majlis ' +
-    invitation.bride + ' & ' + invitation.groom + '.';
-  rsvp.href = 'https://wa.me/' + invitation.whatsapp + '?text=' + encodeURIComponent(message);
-  rsvp.hidden = false;
+if (rsvpFormUrl) {
+  rsvp.href = rsvpFormUrl;
+  rsvp.target = '_blank';
+  rsvp.rel = 'noopener noreferrer';
 }
+
+rsvpNote.hidden = Boolean(rsvpFormUrl);
 
 const welcomeDate = document.getElementById('jemputan-date');
 welcomeDate.dateTime = date.dateTime;
@@ -105,11 +111,43 @@ if (countdown && Number.isFinite(eventStart)) {
 }
 
 const mapPreview = document.getElementById('venue-map-preview');
+const mapButtons = [...document.querySelectorAll('.songket-map-picker [data-map]')];
 
-if (mapPreview && invitation.mapEmbedUrl) {
-  mapPreview.src = invitation.mapEmbedUrl;
+const hasVenuePin =
+  Number.isFinite(invitation.venueLat) && Number.isFinite(invitation.venueLng);
+
+const mapSources = {
+  google: invitation.mapEmbedUrl?.trim() || '',
+  waze: hasVenuePin
+    ? `https://embed.waze.com/iframe?zoom=16&lat=${invitation.venueLat}&lon=${invitation.venueLng}&pin=1`
+    : ''
+};
+
+function showVenueMap(provider) {
+  const source = mapSources[provider];
+  if (!mapPreview || !source) return;
+
+  mapPreview.title = provider === 'google'
+    ? 'Lokasi majlis dalam Google Maps'
+    : 'Lokasi majlis dalam Waze';
+
+  if (mapPreview.getAttribute('src') !== source) {
+    mapPreview.src = source;
+  }
+
   mapPreview.hidden = false;
+
+  for (const button of mapButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.map === provider));
+  }
 }
+
+for (const button of mapButtons) {
+  button.disabled = !mapSources[button.dataset.map];
+  button.addEventListener('click', () => showVenueMap(button.dataset.map));
+}
+
+showVenueMap(mapSources.google ? 'google' : 'waze');
 
 (() => {
   const slide = document.getElementById('kehadiran');
@@ -153,4 +191,25 @@ if (mapPreview && invitation.mapEmbedUrl) {
   });
 
   syncWishScroll();
+})();
+
+(() => {
+  const flowers = document.querySelector('#pembuka .songket-flowers');
+  if (!flowers || !window.matchMedia('(any-pointer: coarse)').matches) return;
+
+  flowers.addEventListener('click', (event) => {
+    const flower = event.target.closest('.songket-flower');
+
+    if (
+      !flower ||
+      flowers.classList.contains('is-waiting') ||
+      flowers.classList.contains('is-blooming') ||
+      flower.classList.contains('is-tapped')
+    ) {
+      return;
+    }
+
+    flower.classList.add('is-tapped');
+    window.setTimeout(() => flower.classList.remove('is-tapped'), 350);
+  });
 })();
