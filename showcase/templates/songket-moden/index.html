@@ -166,6 +166,35 @@
               <img class="songket-flower" src="batiksmall1.png" alt=""
                    style="--x: 94%; --y: 8%; --size: 36%; --angle: 21deg;">
             </div>
+            <script>
+            (() => {
+              const flowers = document.currentScript.previousElementSibling;
+              const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+              if (reducedMotion.matches) return;
+
+              flowers.classList.add('is-waiting');
+
+              const imagesReady = Array.from(flowers.querySelectorAll('img'), (image) => {
+                if (image.complete) return Promise.resolve();
+
+                return new Promise((resolve) => {
+                  image.addEventListener('load', resolve, { once: true });
+                  image.addEventListener('error', resolve, { once: true });
+                });
+              });
+
+              Promise.all(imagesReady).then(() => {
+                requestAnimationFrame(() => {
+                  flowers.classList.remove('is-waiting');
+                  flowers.classList.add('is-blooming');
+
+                  window.setTimeout(() => {
+                    flowers.classList.remove('is-blooming');
+                  }, 2200);
+                });
+              });
+            })();
+          </script>
 
             <div class="songket-card">
               <p class="songket-heading">WALIMATULURUS</p>

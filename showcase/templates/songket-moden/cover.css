@@ -616,37 +616,14 @@
   .songket-flower:nth-child(4n + 3) { --bloom-delay: 360ms; }
   .songket-flower:nth-child(4n)     { --bloom-delay: 540ms; }
 }
-
-.songket-flowers {
-  z-index: 0;
-}
-
-.songket-card {
-  position: relative;
-  z-index: 1;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  #pembuka.is-active .songket-flower {
-    animation: songket-bloom 2.4s ease-out var(--bloom-delay, 0ms) backwards;
-  }
-
-  .songket-flower:nth-child(4n + 2) { --bloom-delay: 180ms; }
-  .songket-flower:nth-child(4n + 3) { --bloom-delay: 360ms; }
-  .songket-flower:nth-child(4n)     { --bloom-delay: 540ms; }
-
-  #pembuka.is-active .songket-flower.is-swaying {
-    animation: songket-tap-sway 700ms ease-in-out;
-  }
-}
-
+/* 
 @keyframes songket-bloom {
   from {
     opacity: 0;
     transform: translate(-50%, -50%)
                rotate(var(--angle, 0deg))
                scaleX(var(--flip, 1))
-               scale(.45);
+               scale(0.45);
   }
 
   to {
@@ -657,21 +634,7 @@
                scale(1);
   }
 }
-
-@keyframes songket-tap-sway {
-  0%, 100% {
-    transform: translate(-50%, -50%)
-               rotate(var(--angle, 0deg))
-               scaleX(var(--flip, 1));
-  }
-
-  45% {
-    transform: translate(-50%, -50%)
-               rotate(calc(var(--angle, 0deg) + 7deg))
-               scaleX(var(--flip, 1));
-  }
-}
-
+*/
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .songket-flower {
     pointer-events: auto;
@@ -683,10 +646,46 @@
                rotate(calc(var(--angle, 0deg) + 6deg))
                scaleX(var(--flip, 1));
   }
+} 
+
+.songket-flowers {
+  z-index: 0;
 }
 
-@media (any-pointer: coarse) and (prefers-reduced-motion: no-preference) {
-  .songket-flower {
-    pointer-events: auto;
+.songket-card {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hold the flowers until their images are ready. */
+@media (prefers-reduced-motion: no-preference) {
+  .songket-flowers.is-waiting .songket-flower {
+    opacity: 0;
+  }
+
+  .songket-flowers.is-blooming .songket-flower {
+    transform-origin: center;
+    animation: songket-bloom 1.8s ease-out var(--bloom-delay, 0ms) both;
+  }
+
+  .songket-flower:nth-child(3n + 2) { --bloom-delay: 140ms; }
+  .songket-flower:nth-child(3n)     { --bloom-delay: 280ms; }
+}
+
+@keyframes songket-bloom {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%)
+               rotate(var(--angle, 0deg))
+               scaleX(var(--flip, 1))
+               scale(.5);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%)
+               rotate(var(--angle, 0deg))
+               scaleX(var(--flip, 1))
+               scale(1);
   }
 }
