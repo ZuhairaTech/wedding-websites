@@ -419,116 +419,109 @@
       </div>
     </div>
     <script>
-        (() => {
-            const stage = document.querySelector('.songket-content');
-            const slides = Array.from(stage.querySelectorAll(':scope > .songket-page'));
-            if (slides.length < 2) return;
+      (() => {
+        const stage = document.querySelector('.songket-content');
+        const slides = Array.from(stage.querySelectorAll(':scope > .songket-page'));
+        if (slides.length < 2) return;
 
-            const controls = document.createElement('div');
-            controls.className = 'songket-slideshow-controls';
-            controls.innerHTML = `
-            <button type="button" data-action="previous" aria-label="Slaid sebelumnya">
-                <span class="songket-control-arrow" aria-hidden="true">⬩➤</span>
-            </button>
+        const main = stage.closest('main');
+        const openingDelay = 6000;
+        const slideDelay = 5500;
+        const lastSlide = slides.length - 1;
+        let current = 0;
+        let timer;
+        let playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-            <button type="button" data-action="pause" aria-label="Jeda tayangan">
-                <span class="songket-play-icon" aria-hidden="true">❚❚</span>
-            </button>
+        function showSlide(index, moveFocus = false) {
+          const changed = index !== current;
+          current = index;
+          clearTimeout(timer);
 
-            <button type="button" data-action="next" aria-label="Slaid seterusnya">
-                <span class="songket-control-arrow" aria-hidden="true">⬩➤</span>
-            </button>
-            `;
-            stage.append(controls);
+          slides.forEach((slide, position) => {
+            const active = position === current;
+            slide.hidden = !active;
+            slide.classList.toggle('is-active', active);
+          });
 
-            const previous = controls.querySelector('[data-action="previous"]');
-            const pause = controls.querySelector('[data-action="pause"]');
-            const next = controls.querySelector('[data-action="next"]');
+          if (changed) main.scrollTop = 0;
 
-            const openingDelay = 6000; // Give the flowers time to bloom.
-            const slideDelay = 5500;   // Welcome and other short slides.
-            const lastSlide = slides.length - 1;
-            let current = 0;
-            let timer;
-            let playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (moveFocus) {
+            slides[current].tabIndex = -1;
+            slides[current].focus({ preventScroll: true });
+          }
 
-            function schedule() {
-            clearTimeout(timer);
-            pause.querySelector('.songket-play-icon').textContent = playing ? '❚❚' : '▶';
-            pause.setAttribute('aria-label', playing ? 'Jeda tayangan' : 'Sambung tayangan');
-            pause.disabled = current === lastSlide;
+          if (playing && current < lastSlide) {
+            const customDelay = Number(slides[current].dataset.duration);
+            const delay = customDelay > 0
+              ? customDelay
+              : current === 0 ? openingDelay : slideDelay;
 
-            if (playing && current < lastSlide) {
-              const slide = slides[current];
-              const customDelay = Number(slide.dataset.duration);
-              const delay = customDelay > 0
-                ? customDelay
-                : current === 0 ? openingDelay : slideDelay;
+            timer = window.setTimeout(() => showSlide(current + 1), delay);
+          }
+        }
 
-              timer = window.setTimeout(() => showSlide(current + 1), delay);
-            }
-            }
+        function navigate(direction) {
+          playing = false;
+          clearTimeout(timer);
 
-            function showSlide(index, moveFocus = false) {
-            current = index;
-            slides.forEach((slide, position) => {
-                const active = position === current;
-                slide.hidden = !active;
-                slide.classList.toggle('is-active', active);
-            });
+          const next = current + direction;
+          if (next >= 0 && next <= lastSlide) showSlide(next, true);
+        }
 
-            if (current === lastSlide) playing = false;
+        const interactive = [
+          'a', 'button', 'input', 'select', 'textarea', 'label', 'summary',
+          '[contenteditable]', '.songket-flower', '.songket-wish-stack'
+        ].join(', ');
 
-            previous.disabled = current === 0;
-            next.disabled = current === lastSlide;
+        main.addEventListener('click', (event) => {
+          const link = event.target.closest('a[href^="#"]');
+          const target = link && slides.findIndex(slide => `#${slide.id}` === link.hash);
 
-            schedule();
-
-            if (moveFocus) {
-                slides[current].tabIndex = -1;
-                slides[current].focus({ preventScroll: true });
-            }
-            }
-
-            previous.addEventListener('click', () => {
-            playing = false;
-            showSlide(current - 1, true);
-            });
-
-            next.addEventListener('click', () => {
-            playing = false;
-            showSlide(current + 1, true);
-            });
-
-            pause.addEventListener('click', () => {
-            playing = !playing;
-            schedule();
-            });
-
-            stage.addEventListener('click', (event) => {
-            const link = event.target.closest('a[href^="#"]');
-            if (!link) return;
-
-            const target = slides.findIndex(slide => '#' + slide.id === link.hash);
-            if (target === -1) return;
-
+          if (link && target >= 0) {
             event.preventDefault();
             playing = false;
             showSlide(target, true);
-            });
+            return;
+          }
 
-            stage.addEventListener('focusin', (event) => {
-              const slide = event.target.closest('.songket-page');
+          if (
+            event.defaultPrevented ||
+            event.target.closest(interactive) ||
+            document.querySelector('.songket-quick-dialog.is-open') ||
+            window.getSelection()?.toString()
+          ) return;
 
-              if (slide && event.target !== slide && playing) {
-                playing = false;
-                schedule();
-              }
-            });
+          const { left, right, width } = main.getBoundingClientRect();
+          const edgeWidth = Math.min(width * 0.2, 140);
 
-            showSlide(0);
-        })();
-    </script>
+          if (event.clientX < left + edgeWidth) navigate(-1);
+          else if (event.clientX > right - edgeWidth) navigate(1);
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (
+            event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
+            event.target.closest?.(interactive) ||
+            document.querySelector('.songket-quick-dialog.is-open')
+          ) return;
+
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+            event.preventDefault();
+            navigate(event.key === 'ArrowLeft' ? -1 : 1);
+          }
+        });
+
+        // Give keyboard users time to use links inside the current slide.
+        stage.addEventListener('focusin', (event) => {
+          if (event.target.closest('.songket-page') && event.target.matches(':focus-visible')) {
+            playing = false;
+            clearTimeout(timer);
+          }
+        });
+
+        showSlide(0);
+      })();
+      </script>
 
     <nav class="songket-quick-nav" aria-label="Pautan pantas jemputan">
       <button type="button" data-panel="quick-music" aria-controls="songket-quick-panel" aria-expanded="false">

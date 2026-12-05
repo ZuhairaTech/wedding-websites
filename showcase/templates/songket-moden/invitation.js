@@ -234,7 +234,7 @@ showVenueMap(mapSources.google ? 'google' : 'waze');
   if (/^[\w-]{11}$/.test(videoId)) {
   player.src =
     `https://www.youtube-nocookie.com/embed/${videoId}` +
-    `?autoplay=1&playsinline=1&loop=1&playlist=${videoId}`;
+    `?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${videoId}`;
 
   player.hidden = false;
   musicNote.hidden = true;
