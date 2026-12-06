@@ -230,56 +230,57 @@ showVenueMap(mapSources.google ? 'google' : 'waze');
   const panels = dialog.querySelectorAll('[id^="quick-"][hidden]:scope > *');
   const player = document.getElementById('quick-player');
   const musicNote = document.getElementById('quick-music-note');
-  const videoId = invitation.youtubeVideoId.trim();
-  
-    let youtubePlayer;
-    const openButton = document.getElementById('songket-open');
+    const videoId = invitation.youtubeVideoId.trim();
+  const openButton = document.getElementById('songket-open');
+  const musicButton = nav.querySelector('[data-panel="quick-music"]');
+  const main = player.closest('main');
+  let youtubePlayer;
 
-    if (player && openButton && /^[\w-]{11}$/.test(videoId)) {
-      openButton.disabled = true;
+  if (/^[\w-]{11}$/.test(videoId)) {
+    const params = new URLSearchParams({
+      enablejsapi: '1',
+      origin: window.location.origin,
+      playsinline: '1',
+      loop: '1',
+      playlist: videoId
+    });
 
-      // Let guests in even if YouTube is slow or unavailable.
-      const fallback = window.setTimeout(enableOpening, 4000);
+    player.src = `https://www.youtube-nocookie.com/embed/${videoId}?${params}`;
+    player.hidden = false;
+    musicNote.hidden = true;
 
-      function enableOpening() {
-        window.clearTimeout(fallback);
-        openButton.disabled = false;
-      }
+    openButton.addEventListener('click', () => {
+      main.hidden = false;
 
-      const params = new URLSearchParams({
-        enablejsapi: '1',
-        origin: window.location.origin,
-        playsinline: '1',
-        loop: '1',
-        playlist: videoId
-      });
+      // Use the existing Muzik button handler to reveal the player.
+      musicButton.click();
 
-      player.src = `https://www.youtube-nocookie.com/embed/${videoId}?${params}`;
-      player.hidden = false;
-      musicNote.hidden = true;
+      // Request playback during the original Jemput Masuk tap.
+      youtubePlayer?.playVideo();
+    }, { capture: true, once: true });
 
-      // Run on the original tap, before the door handler starts the animation.
-      openButton.addEventListener('click', () => {
-        youtubePlayer?.playVideo();
-      }, { capture: true, once: true });
-
-      window.onYouTubeIframeAPIReady = () => {
-        new YT.Player('quick-player', {
-          events: {
-            onReady(event) {
-              youtubePlayer = event.target;
-              enableOpening();
-            },
-            onError: enableOpening
+    window.onYouTubeIframeAPIReady = () => {
+      new YT.Player('quick-player', {
+        events: {
+          onReady(event) {
+            youtubePlayer = event.target;
+          },
+          onStateChange(event) {
+            if (
+              event.data === YT.PlayerState.PLAYING &&
+              musicButton.getAttribute('aria-expanded') === 'true'
+            ) {
+              musicButton.click();
+            }
           }
-        });
-      };
+        }
+      });
+    };
 
-      const youtubeApi = document.createElement('script');
-      youtubeApi.src = 'https://www.youtube.com/iframe_api';
-      youtubeApi.addEventListener('error', enableOpening, { once: true });
-      document.head.append(youtubeApi);
-    }
+    const youtubeApi = document.createElement('script');
+    youtubeApi.src = 'https://www.youtube.com/iframe_api';
+    document.head.append(youtubeApi);
+  }
 
   const panelButtons = nav.querySelectorAll('[data-panel]');
 let activeButton = null;
