@@ -117,7 +117,17 @@
 </head>
 
 <body class="songket-invitation-page">
-  <main class="songket-cover">
+  <div id="songket-opening">
+    <div class="songket-doorway">
+      <span class="songket-door songket-door--left" aria-hidden="true"></span>
+      <span class="songket-door songket-door--right" aria-hidden="true"></span>
+      <button type="button" id="songket-open" aria-label="Jemput Masuk">
+        <img src="plak.png" alt="">
+      </button>
+    </div>
+  </div>
+
+  <main class="songket-cover" hidden>
     <div class="songket-frame">
       <div class="songket-rail songket-rail-left" aria-hidden="true">
         <div class="songket-band"></div>
@@ -166,35 +176,6 @@
               <img class="songket-flower" src="batiksmall1.png" alt=""
                    style="--x: 94%; --y: 8%; --size: 36%; --angle: 21deg;">
             </div>
-            <script>
-            (() => {
-              const flowers = document.currentScript.previousElementSibling;
-              const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-              if (reducedMotion.matches) return;
-
-              flowers.classList.add('is-waiting');
-
-              const imagesReady = Array.from(flowers.querySelectorAll('img'), (image) => {
-                if (image.complete) return Promise.resolve();
-
-                return new Promise((resolve) => {
-                  image.addEventListener('load', resolve, { once: true });
-                  image.addEventListener('error', resolve, { once: true });
-                });
-              });
-
-              Promise.all(imagesReady).then(() => {
-                requestAnimationFrame(() => {
-                  flowers.classList.remove('is-waiting');
-                  flowers.classList.add('is-blooming');
-
-                  window.setTimeout(() => {
-                    flowers.classList.remove('is-blooming');
-                  }, 2200);
-                });
-              });
-            })();
-          </script>
 
             <div class="songket-card">
               <p class="songket-heading">WALIMATULURUS</p>
@@ -513,15 +494,49 @@
 
         // Give keyboard users time to use links inside the current slide.
         stage.addEventListener('focusin', (event) => {
-          if (event.target.closest('.songket-page') && event.target.matches(':focus-visible')) {
-            playing = false;
+          const focusedSlide = event.target.closest('.songket-page');
+          if (focusedSlide && event.target !== focusedSlide && event.target.matches(':focus-visible')) {            playing = false;
             clearTimeout(timer);
           }
         });
+        const opening = document.getElementById('songket-opening');
+        const openButton = document.getElementById('songket-open');
 
-        showSlide(0);
+        openButton.addEventListener('click', () => {
+          const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const flowers = slides[0].querySelector('.songket-flowers');
+
+          if (flowers && !reduceMotion) {
+            flowers.classList.add('is-waiting');
+          }
+
+          main.hidden = false;
+
+          function finishOpening() {
+            opening.hidden = true;
+
+            if (flowers && !reduceMotion) {
+              flowers.classList.remove('is-waiting');
+              flowers.classList.add('is-blooming');
+
+              window.setTimeout(() => {
+                flowers.classList.remove('is-blooming');
+              }, 2200);
+            }
+
+            showSlide(0, true);
+          }
+
+          if (reduceMotion) {
+            finishOpening();
+            return;
+          }
+
+          opening.classList.add('is-opening');
+          window.setTimeout(finishOpening, 850);
+        }, { once: true });
       })();
-      </script>
+    </script>
 
     <nav class="songket-quick-nav" aria-label="Pautan pantas jemputan">
       <button type="button" data-panel="quick-music" aria-controls="songket-quick-panel" aria-expanded="false">

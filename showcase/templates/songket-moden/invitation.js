@@ -231,14 +231,41 @@ showVenueMap(mapSources.google ? 'google' : 'waze');
   const player = document.getElementById('quick-player');
   const musicNote = document.getElementById('quick-music-note');
   const videoId = invitation.youtubeVideoId.trim();
-  if (/^[\w-]{11}$/.test(videoId)) {
-  player.src =
-    `https://www.youtube-nocookie.com/embed/${videoId}` +
-    `?autoplay=1&playsinline=1&loop=1&playlist=${videoId}`;
+  let youtubePlayer;
+  const openButton = document.getElementById('songket-open');
+  
+if (/^[\w-]{11}$/.test(videoId)) {
+  const params = new URLSearchParams({
+    enablejsapi: '1',
+    origin: window.location.origin,
+    playsinline: '1',
+    loop: '1',
+    playlist: videoId
+  });
 
+  player.src = `https://www.youtube-nocookie.com/embed/${videoId}?${params}`;
   player.hidden = false;
   musicNote.hidden = true;
-}
+
+  // This runs on the same tap that opens the invitation.
+  openButton.addEventListener('click', () => {
+    youtubePlayer?.playVideo();
+  }, { once: true });
+
+  window.onYouTubeIframeAPIReady = () => {
+    new YT.Player('quick-player', {
+        events: {
+          onReady(event) {
+            youtubePlayer = event.target;
+          }
+        }
+      });
+    };
+
+    const youtubeApi = document.createElement('script');
+    youtubeApi.src = 'https://www.youtube.com/iframe_api';
+    document.head.append(youtubeApi);
+  }
 
   const panelButtons = nav.querySelectorAll('[data-panel]');
 let activeButton = null;
