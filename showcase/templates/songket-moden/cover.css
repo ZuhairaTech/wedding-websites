@@ -38,7 +38,7 @@
   --band-width: clamp(35px, 16vw, 104px);
   display: grid;
   grid-template-columns: var(--band-width) minmax(0, 1fr) var(--band-width);
-  width: min(75%, 656px);
+  width: min(100%, 656px);
   min-height: 100vh;
   min-height: 100svh;
   margin: auto;
@@ -1318,6 +1318,7 @@ body.songket-invitation-page {
   display: block;
   width: 100%;
   height: auto;
+  pointer-events: none;
 }
 
 #songket-opening #songket-open:focus-visible {

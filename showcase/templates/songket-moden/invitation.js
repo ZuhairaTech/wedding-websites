@@ -231,41 +231,55 @@ showVenueMap(mapSources.google ? 'google' : 'waze');
   const player = document.getElementById('quick-player');
   const musicNote = document.getElementById('quick-music-note');
   const videoId = invitation.youtubeVideoId.trim();
-  let youtubePlayer;
-  const openButton = document.getElementById('songket-open');
   
-if (/^[\w-]{11}$/.test(videoId)) {
-  const params = new URLSearchParams({
-    enablejsapi: '1',
-    origin: window.location.origin,
-    playsinline: '1',
-    loop: '1',
-    playlist: videoId
-  });
+    let youtubePlayer;
+    const openButton = document.getElementById('songket-open');
 
-  player.src = `https://www.youtube-nocookie.com/embed/${videoId}?${params}`;
-  player.hidden = false;
-  musicNote.hidden = true;
+    if (player && openButton && /^[\w-]{11}$/.test(videoId)) {
+      openButton.disabled = true;
 
-  // This runs on the same tap that opens the invitation.
-  openButton.addEventListener('click', () => {
-    youtubePlayer?.playVideo();
-  }, { once: true });
+      // Let guests in even if YouTube is slow or unavailable.
+      const fallback = window.setTimeout(enableOpening, 4000);
 
-  window.onYouTubeIframeAPIReady = () => {
-    new YT.Player('quick-player', {
-        events: {
-          onReady(event) {
-            youtubePlayer = event.target;
-          }
-        }
+      function enableOpening() {
+        window.clearTimeout(fallback);
+        openButton.disabled = false;
+      }
+
+      const params = new URLSearchParams({
+        enablejsapi: '1',
+        origin: window.location.origin,
+        playsinline: '1',
+        loop: '1',
+        playlist: videoId
       });
-    };
 
-    const youtubeApi = document.createElement('script');
-    youtubeApi.src = 'https://www.youtube.com/iframe_api';
-    document.head.append(youtubeApi);
-  }
+      player.src = `https://www.youtube-nocookie.com/embed/${videoId}?${params}`;
+      player.hidden = false;
+      musicNote.hidden = true;
+
+      // Run on the original tap, before the door handler starts the animation.
+      openButton.addEventListener('click', () => {
+        youtubePlayer?.playVideo();
+      }, { capture: true, once: true });
+
+      window.onYouTubeIframeAPIReady = () => {
+        new YT.Player('quick-player', {
+          events: {
+            onReady(event) {
+              youtubePlayer = event.target;
+              enableOpening();
+            },
+            onError: enableOpening
+          }
+        });
+      };
+
+      const youtubeApi = document.createElement('script');
+      youtubeApi.src = 'https://www.youtube.com/iframe_api';
+      youtubeApi.addEventListener('error', enableOpening, { once: true });
+      document.head.append(youtubeApi);
+    }
 
   const panelButtons = nav.querySelectorAll('[data-panel]');
 let activeButton = null;
