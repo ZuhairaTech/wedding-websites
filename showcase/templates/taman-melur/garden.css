@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&display=swap');
+
+:root {
+  --ink: #37402f;
+  --green: #48553c;
+  --paper: #fcf7e9;
+  --gold: #8a6d42;
+  --line: #c6b38c;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: #e7e5d8;
+  color: var(--ink);
+  font: 600 1.25rem/1.45 'Cormorant Garamond', Georgia, serif;
+}
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+.invitation { max-width: 34rem; margin: 0 auto; background: var(--paper); }
+.cover {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 43rem;
+  min-height: max(43rem, 92svh);
+  padding: clamp(2rem, 9vw, 4rem);
+  text-align: center;
+}
+.cover-art, .cover::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.cover-art { object-fit: cover; object-position: center 46%; }
+.cover::after {
+  content: '';
+  background:
+    radial-gradient(ellipse at 51% 43%, #fff8e9f2 5%, #fff8e9b0 33%, transparent 70%),
+    linear-gradient(transparent 80%, var(--paper));
+}
+.cover-copy { width: 100%; padding-bottom: 2.25rem; }
+.eyebrow { font: 600 .75rem/1.5 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .24em; }
+.cover h1 {
+  display: grid;
+  justify-items: center;
+  gap: .15em;
+  margin-block: 1.15rem;
+  color: #465036;
+  font-size: clamp(3.25rem, 12vw, 5.5rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: .95;
+  overflow-wrap: anywhere;
+}
+.cover h1 small { font-size: .45em; color: var(--gold); }
+.scroll-link { display: table; margin: 1.25rem auto 0; font-size: 1.05rem; }
+.garden-flow {
+  padding: 1rem clamp(1.4rem, 7vw, 3.2rem) 5.75rem;
+  background:
+    radial-gradient(ellipse at 0 18%, #e6e9d3 0, transparent 34%),
+    radial-gradient(ellipse at 100% 48%, #f3e6ce 0, transparent 35%),
+    var(--paper);
+}
+.passage { padding: 3.25rem 0; text-align: center; scroll-margin-top: 1rem; }
+.passage + .passage { border-top: 1px solid var(--line); }
+.passage > * + * { margin-top: .9rem; }
+.passage h2 { font-size: clamp(2rem, 7vw, 2.75rem); line-height: 1.1; color: var(--green); }
+.passage h3 { font-size: 1.35rem; }
+.bismillah { font-size: clamp(1.25rem, 5vw, 1.6rem); }
+.hosts, .couple { font-size: clamp(1.55rem, 6vw, 2.25rem); color: var(--green); line-height: 1.15; }
+.couple { font-style: italic; }
+.details dt { margin-top: .9rem; color: var(--gold); }
+.details dd { font-size: 1.35rem; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; }
+.action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .3rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 99rem;
+  text-decoration: none;
+  font-size: 1.05rem;
+}
+.action:hover { background: #e8ead8; }
+.countdown { font-size: 1rem; font-variant-numeric: tabular-nums; }
+.programme { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: .55rem .8rem; text-align: left; }
+.programme dt { color: var(--gold); }
+.contacts { list-style: none; padding: 0; }
+.contacts li + li { margin-top: .8rem; }
+.quick-nav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-evenly;
+  width: min(100%, 34rem);
+  margin-inline: auto;
+  padding: .15rem .25rem calc(.15rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: #faf5e8f5;
+}
+.quick-nav a { display: grid; place-items: center; min-height: 44px; padding: .15rem .35rem; font-size: 1rem; text-decoration: none; }
+@keyframes reveal-passage {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cover-copy { animation: reveal-passage 1.15s .15s ease-out both; }
+  .passage.is-revealed { animation: reveal-passage .75s ease-out both; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

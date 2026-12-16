@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taman Melur · Jemputan by Zu</title>
+  <link rel="stylesheet" href="garden.css">
+  <script src="invitation.js" defer></script>
+</head>
+<body>
+  <main class="invitation">
+    <header class="cover" id="mula">
+      <img class="cover-art" src="assets/taman-melur.webp" alt="" width="900" height="1350" fetchpriority="high">
+      <div class="cover-copy">
+        <p class="eyebrow">Walimatulurus</p>
+        <h1><span data-bride></span><small>&amp;</small><span data-groom></span></h1>
+        <time data-date></time>
+        <a class="scroll-link" href="#jemputan">Lihat jemputan ↓</a>
+      </div>
+    </header>
+
+    <div class="garden-flow">
+      <section id="jemputan" class="passage" data-reveal>
+        <p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <h2>Jemputan</h2>
+        <p class="hosts" id="hosts"></p>
+        <p>Dengan penuh kesyukuran, kami menjemput tuan dan puan sekeluarga ke majlis perkahwinan anakanda kami.</p>
+        <p class="couple"><span data-bride></span> &amp; <span data-groom></span></p>
+      </section>
+
+      <section id="butiran" class="passage" data-reveal>
+        <h2>Butiran Majlis</h2>
+        <dl class="details">
+          <dt>Tarikh</dt><dd><time data-date></time></dd>
+          <dt>Waktu</dt><dd id="time"></dd>
+          <dt>Tempat</dt><dd id="venue"></dd>
+        </dl>
+        <div class="actions">
+          <a class="action" id="calendar" target="_blank" rel="noopener noreferrer">Simpan tarikh</a>
+          <a class="action" id="calendar-file" download="walimatulurus.ics">Muat turun .ics</a>
+          <a class="action" id="maps" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="action" id="waze" target="_blank" rel="noopener noreferrer">Waze</a>
+        </div>
+        <p class="countdown" id="countdown"></p>
+      </section>
+
+      <section id="atur-cara" class="passage" data-reveal>
+        <h2>Atur Cara Majlis</h2>
+        <dl class="programme" id="programme"></dl>
+        <h3>Kod Pakaian</h3>
+        <p id="dress-code"></p>
+      </section>
+
+      <section id="kehadiran" class="passage" data-reveal>
+        <h2>Pengesahan Kehadiran</h2>
+        <p id="rsvp-note">Pautan RSVP akan dikongsikan kemudian.</p>
+        <div class="actions">
+          <a id="rsvp" class="action" target="_blank" rel="noopener noreferrer" hidden>Sahkan kehadiran</a>
+          <a id="wishes" class="action" target="_blank" rel="noopener noreferrer" hidden>Tulis ucapan</a>
+        </div>
+      </section>
+
+      <section id="hubungi" class="passage" data-reveal>
+        <h2>Hubungi</h2>
+        <ul class="contacts" id="contacts"></ul>
+        <p id="contact-note">Maklumat untuk dihubungi akan dikongsikan kemudian.</p>
+      </section>
+
+      <footer class="passage" data-reveal>
+        <p>Terima kasih atas doa dan kehadiran anda.</p>
+        <p class="couple"><span data-bride></span> &amp; <span data-groom></span></p>
+        <a href="#mula">Kembali ke atas ↑</a>
+      </footer>
+    </div>
+  </main>
+
+  <nav class="quick-nav" aria-label="Pautan pantas">
+    <a href="#jemputan">Jemputan</a>
+    <a href="#butiran">Butiran</a>
+    <a href="#kehadiran">RSVP</a>
+    <a href="#hubungi">Hubungi</a>
+  </nav>
+</body>
+</html>

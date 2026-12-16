@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enchanted Flower Garden · Jemputan by Zu</title>
+  <link rel="stylesheet" href="garden.css">
+  <script src="invitation.js" defer></script>
+</head>
+<body class="invitation-locked">
+  <div class="wax-opening" id="wax-opening">
+    <button class="wax-button" id="open-invitation" type="button"
+      aria-label="Buka jemputan" aria-controls="garden" aria-expanded="false">
+      <img src="assets/cop.webp" alt="" width="112" height="112">
+    </button>
+  </div>
+
+  <main id="garden" class="garden" hidden>
+    <section class="keepsakes" aria-labelledby="couple">
+      <div class="letter-wrap">
+        <div class="letter-bouquet" aria-hidden="true">
+          <img class="letter-stem" src="assets/bunga1.png" alt="">
+          <img class="letter-petals" src="assets/petal1.png" alt="">
+        </div>
+
+        <article class="letter">
+
+          <div class="letter-text">
+            <p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+            <p class="eyebrow">Majlis Perkahwinan</p>
+            <h1 id="couple" data-couple tabindex="-1"></h1>
+            <p>Dengan penuh kesyukuran, kami menjemput tuan dan puan ke majlis perkahwinan kami.</p>
+          </div>
+        </article>
+      </div>
+
+      <aside class="bookmark" aria-label="Tarikh majlis">
+        <img class="bookmark-ribbon" src="assets/ribbon2.webp" alt="">
+
+        <time id="date"></time>
+        <p id="event-time"></p>
+
+        <button class="text-action" type="button" data-panel="calendar">
+          Save the Date
+        </button>
+
+        <button class="bookmark-map" type="button"
+                data-panel="location" aria-label="Buka lokasi majlis">
+          <img src="assets/peta.webp" alt="">
+          <span class="bookmark-map-label">Lokasi Majlis</span>
+        </button>
+      </aside>
+    </section>
+
+    <section class="countdown" aria-labelledby="countdown-title">
+      <h2 id="countdown-title">Menjelang Hari Bahagia</h2>
+      <p class="countdown-values" id="countdown"></p>
+    </section>
+
+    <div class="object-row">
+      <button class="keepsake-button contact" type="button" data-panel="contact">
+        <img src="assets/contact.webp" alt="">
+        <span>Hubungi</span>
+      </button>
+    </div>
+
+    <section class="programme stationery" aria-labelledby="programme-title">
+      <img src="assets/bunga2.webp" alt="">
+      <div>
+        <h2 id="programme-title">Atur Cara Majlis</h2>
+        <dl id="programme"></dl>
+        <h3>Kod Pakaian</h3>
+        <ul class="swatches" id="dress-colours"></ul>
+      </div>
+    </section>
+
+    <section class="gallery" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Galeri</h2>
+      <div class="prints" id="gallery"></div>
+    </section>
+
+    <section class="reply" aria-label="Pengesahan kehadiran">
+      <button class="postcard" type="button" data-panel="rsvp">
+        <img src="assets/poskad.webp" alt="">
+        <span>RSVP <small>Sahkan kehadiran</small></span>
+      </button>
+      <img class="reply-seal" src="assets/cop.webp" alt="">
+      <img class="reply-petal" src="assets/petal1.webp" alt="">
+    </section>
+
+    <section class="guestbook stationery" aria-labelledby="wishes-title">
+      <h2 id="wishes-title">Sepatah Kata, Seuntai Doa</h2>
+      <div id="wishes"></div>
+    </section>
+
+    <footer>
+      <p>Dengan kasih,</p>
+      <p class="signature" data-couple></p>
+      <a href="#garden">Kembali ke Atas</a>
+      <a href="../../">Kembali ke Koleksi</a>
+    </footer>
+  </main>
+
+  <nav class="quick-nav" aria-label="Pautan pantas" hidden>
+    <button type="button" data-panel="music">Muzik</button>
+    <button type="button" data-panel="calendar">Kalendar</button>
+    <button type="button" data-panel="location">Lokasi</button>
+    <button type="button" data-panel="contact">Hubungi</button>
+    <button type="button" data-panel="rsvp">RSVP</button>
+  </nav>
+
+  <dialog id="details" aria-labelledby="panel-title">
+    <form method="dialog"><button class="close" aria-label="Tutup" type="submit">×</button></form>
+    <h2 id="panel-title"></h2>
+    <section data-content="music" data-title="Muzik" hidden>
+      <div class="video"><div id="youtube-player"></div></div>
+      <p id="music-note" hidden>Tekan butang main pada video untuk memulakan muzik.</p>
+      <a id="youtube-link" target="_blank" rel="noopener noreferrer">Buka di YouTube</a>
+    </section>
+    <section data-content="calendar" data-title="Simpan Tarikh" hidden>
+      <a class="action" id="google-calendar" target="_blank" rel="noopener noreferrer">Google Calendar</a>
+      <a class="action" id="calendar-file" download="walimatulurus.ics">Muat turun kalendar (.ics)</a>
+    </section>
+    <section data-content="location" data-title="Lokasi Majlis" hidden>
+      <p data-venue></p>
+      <iframe id="venue-map" title="Peta lokasi majlis" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" hidden></iframe>
+      <a class="action" id="maps" target="_blank" rel="noopener noreferrer">Google Maps</a>
+      <a class="action" id="waze" target="_blank" rel="noopener noreferrer">Waze</a>
+    </section>
+    <section data-content="contact" data-title="Hubungi" hidden id="contacts"></section>
+    <section data-content="rsvp" data-title="Sahkan Kehadiran" hidden>
+      <a class="action" id="rsvp" target="_blank" rel="noopener noreferrer" hidden>Isi borang RSVP</a>
+      <p id="rsvp-note">Borang RSVP belum disediakan.</p>
+    </section>
+    <section data-content="photo" data-title="Galeri" hidden><img id="full-photo" alt=""></section>
+  </dialog>
+</body>
+</html>
