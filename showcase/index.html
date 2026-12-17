@@ -6,61 +6,44 @@
 <meta name="description" content="Laman jemputan kahwin digital yang disesuaikan untuk majlis anda. Terokai koleksi reka bentuk Jemputan by Zu.">
 <title>Jemputan by Zu · Kad Kahwin Digital</title>
 <link rel="stylesheet" href="showcase.css">
-<script src="showcase.js" defer></script>
 </head>
 <body>
 <header class="bar"><a class="brand" href="./">Jemputan <em>by Zu</em></a><nav aria-label="Navigasi utama"><a href="#koleksi">Koleksi</a><a href="#pakej">Pakej</a><a href="#tempahan">Cara tempah</a></nav></header>
 <main>
-<section class="hero">
-  <section class="collection" id="koleksi" aria-label="Koleksi jemputan">
-    <div class="collection-head">
-      <div class="carousel-controls" hidden>
-        <button type="button" data-step="-1"
-                aria-label="Kad sebelumnya"
-                aria-controls="invitation-cards">←</button>
-        <button type="button" data-step="1"
-                aria-label="Kad seterusnya"
-                aria-controls="invitation-cards">→</button>
+<section class="catalog" id="koleksi" aria-labelledby="collection-title">
+  <div class="catalog-heading">
+    <h1 id="collection-title">Koleksi Kad Kahwin Digital</h1>
+    <p>Pilih reka bentuk dan lihat demo jemputan.</p>
+  </div>
+  <ul class="product-grid" aria-label="Reka bentuk jemputan">
+    <li class="product">
+      <a class="product-art product-art--songket" href="templates/songket-moden/" aria-label="Lihat demo Songket Moden">
+        <div class="product-phone"><img src="images/songket-moden-cover.png" alt="" decoding="async"></div>
+      </a>
+      <div class="product-info">
+        <h2>W01</h2>
+        <a class="product-demo" href="templates/songket-moden/" aria-label="Buka demo Songket Moden">Buka demo <span aria-hidden="true">↗</span></a>
       </div>
-    </div>
-
-  </section>
-
-<section class="collection" id="koleksi" aria-labelledby="collection-title">
-    <div class="collection-head">
-        <h2 id="collection-title">Koleksi jemputan</h2>
-        <div class="carousel-controls" hidden>
-            <button type="button" data-step="-1" aria-label="Kad sebelumnya" aria-controls="invitation-cards">←</button>
-            <button type="button" data-step="1" aria-label="Kad seterusnya" aria-controls="invitation-cards">→</button>
-        </div>
-    </div>
-    <ul class="carousel" id="invitation-cards" tabindex="0" aria-label="Reka bentuk jemputan">
-        <li class="slide">
-            <a class="invitation-card" href="templates/songket-moden/">
-                <div class="cover songket" aria-hidden="true">
-                    <img src="images/songket-moden-cover.webp" alt="" width="815" height="910" decoding="async">
-                </div>
-                <div class="card-caption"><h3>Songket Moden</h3><span>Buka demo ↗</span></div>
-            </a>
-        </li>
-        <li class="slide">
-            <a class="invitation-card" href="templates/taman-bunga/">
-                <div class="cover garden" aria-hidden="true">
-                    <img src="images/garden-bouquet.webp" alt="" width="335" height="380" decoding="async">
-                </div>
-                <div class="card-caption"><h3>Taman Bunga</h3><span>Buka demo ↗</span></div>
-            </a>
-        </li>
-         <li class="slide">
-            <a class="invitation-card" href="templates/taman-melur/">
-                <div class="cover garden" aria-hidden="true">
-                    <img src="images/garden-bouquet.webp" alt="" width="335" height="380" decoding="async">
-                </div>
-                <div class="card-caption"><h3>Taman Melur</h3><span>Buka demo ↗</span></div>
-            </a>
-        </li>
-    </ul>
-</section>
+    </li>
+    <li class="product">
+      <a class="product-art product-art--bunga" href="templates/taman-bunga/" aria-label="Lihat demo Taman Bunga">
+        <div class="product-phone"><img src="images/garden-bouquet.webp" alt="" decoding="async"></div>
+      </a>
+      <div class="product-info">
+        <h2>W02</h2>
+        <a class="product-demo" href="templates/taman-bunga/" aria-label="Buka demo Taman Bunga">Buka demo <span aria-hidden="true">↗</span></a>
+      </div>
+    </li>
+    <li class="product">
+      <a class="product-art product-art--melur" href="templates/taman-melur/" aria-label="Lihat demo Taman Melur">
+        <div class="product-phone"><img src="images/taman-melur-cover.png" alt="" decoding="async"></div>
+      </a>
+      <div class="product-info">
+        <h2>W03</h2>
+        <a class="product-demo" href="templates/taman-melur/" aria-label="Buka demo Taman Melur">Buka demo <span aria-hidden="true">↗</span></a>
+      </div>
+    </li>
+  </ul>
 </section>
 
 <section class="section" id="pakej">
