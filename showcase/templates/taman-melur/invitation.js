@@ -9,6 +9,8 @@ const invitation = {
   venue: 'The Gem Event Space Kulai',
   mapQuery: 'The Gem Event Space Kulai, Kulai, Johor',
   wazeUrl: 'https://waze.com/ul/hw239kvb7y',
+  venueLat: 1.65823,
+  venueLng: 103.56874,
   rsvpFormUrl: '',
   wishesFormUrl: '',
   contacts: [], // Example: { name: 'Wakil keluarga', phone: '+60...' }
@@ -37,12 +39,81 @@ document.querySelectorAll('[data-date]').forEach(node => {
   node.dateTime = invitation.date;
   node.textContent = dateLabel;
 });
-byId('hosts').textContent = invitation.hosts.join(' & ');
+const hostNames = byId('hosts');
+
+invitation.hosts.forEach((name, index) => {
+  if (index > 0) {
+    const ampersand = document.createElement('span');
+    ampersand.className = 'hosts-ampersand';
+    ampersand.textContent = '&';
+    hostNames.append(ampersand);
+  }
+
+  const host = document.createElement('span');
+  host.textContent = name;
+  hostNames.append(host);
+});
 byId('time').textContent = invitation.timeLabel;
 byId('venue').textContent = invitation.venue;
 byId('dress-code').textContent = invitation.dressCode;
-byId('maps').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(invitation.mapQuery);
-byId('waze').href = invitation.wazeUrl;
+const mapsLink = byId('maps');
+const wazeLink = byId('waze');
+
+const mapVenue = byId('map-venue');
+if (mapVenue) mapVenue.textContent = invitation.venue;
+let venueMap = byId('venue-map');
+const mapButtons = document.querySelectorAll('.map-picker [data-map]');
+
+if (venueMap && mapButtons.length) {
+  const mapSources = {
+    google: {
+      url: invitation.mapEmbedUrl ||
+        'https://www.google.com/maps?q='
+        + encodeURIComponent(invitation.mapQuery)
+        + '&output=embed',
+      title: 'Lokasi majlis dalam Google Maps'
+    },            
+    waze: {
+      url: 'https://embed.waze.com/iframe?' + new URLSearchParams({
+        zoom: '16',
+        lat: invitation.venueLat,
+        lon: invitation.venueLng,
+        pin: '1'
+      }),
+      title: 'Lokasi majlis dalam Waze'
+    }
+  };
+
+  function showVenueMap(provider) {
+    const source = mapSources[provider];
+    if (!source) return;
+
+    if (venueMap.getAttribute('src') !== source.url) {
+      const nextMap = venueMap.cloneNode(false);
+      nextMap.removeAttribute('src');
+      nextMap.removeAttribute('loading');
+      nextMap.width = String(venueMap.clientWidth);
+      nextMap.height = String(venueMap.clientHeight);
+      nextMap.title = source.title;
+
+      venueMap.replaceWith(nextMap);
+      venueMap = nextMap;
+      venueMap.src = source.url;
+    }
+
+    for (const button of mapButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.map === provider));
+    }
+  }
+
+  for (const button of mapButtons) {
+    button.addEventListener('click', () => showVenueMap(button.dataset.map));
+  }
+
+  document.addEventListener('invitation:opened', () => {
+    showVenueMap('google');
+  }, { once: true });
+}
 
 function makeElement(tag, text) {
   const element = document.createElement(tag);
@@ -97,20 +168,38 @@ const calendar = [
   'SUMMARY:' + calendarText(eventTitle), 'LOCATION:' + calendarText(invitation.venue),
   'END:VEVENT', 'END:VCALENDAR', ''
 ].join('\r\n');
-byId('calendar-file').href = URL.createObjectURL(new Blob([calendar], { type: 'text/calendar;charset=utf-8' }));
 
-function updateCountdown() {
-  const minutes = Math.floor((start.getTime() - Date.now()) / 60000);
-  if (minutes < 0) {
-    byId('countdown').textContent = 'Tarikh majlis telah tiba.';
-    return;
+const countdown = byId('countdown');
+
+if (countdown) {
+  const digits = countdown.querySelectorAll('[data-unit]');
+  const finished = byId('countdown-finished');
+
+  function updateCountdown() {
+    const remaining = Math.max(0, start.getTime() - Date.now());
+    const total = Math.ceil(remaining / 1000);
+
+    const units = {
+      days: Math.floor(total / 86400),
+      hours: Math.floor(total / 3600) % 24,
+      minutes: Math.floor(total / 60) % 60,
+      seconds: total % 60
+    };
+
+    for (const digit of digits) {
+      digit.textContent = String(units[digit.dataset.unit]).padStart(2, '0');
+    }
+
+    if (finished) finished.hidden = total > 0;
+    return total > 0;
   }
-  const days = Math.floor(minutes / 1440);
-  const hours = Math.floor((minutes % 1440) / 60);
-  byId('countdown').textContent = days + ' hari · ' + hours + ' jam · ' + (minutes % 60) + ' minit';
+
+  if (updateCountdown()) {
+    const timer = window.setInterval(() => {
+      if (!updateCountdown()) window.clearInterval(timer);
+    }, 1000);
+  }
 }
-updateCountdown();
-window.setInterval(updateCountdown, 1000);
 
 if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const observer = new IntersectionObserver(entries => {
@@ -122,3 +211,41 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   }, { threshold: 0.08 });
   document.querySelectorAll('[data-reveal]').forEach(section => observer.observe(section));
 }
+
+const opening = byId('paper-opening');
+const opener = byId('open-invitation');
+const main = document.querySelector('.invitation');
+const nav = document.querySelector('.quick-nav');
+
+byId('paper-initials').textContent = [invitation.bride, invitation.groom]
+  .map(name => Array.from(name.trim())[0] || '')
+  .join(' · ');
+
+opener.addEventListener('click', async () => {
+  opener.disabled = true;
+  window.scrollTo({ top: 0, behavior: 'instant' });
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reducedMotion && typeof opener.animate === 'function') {
+    const left = opening.querySelector('.paper-panel--left');
+    const right = opening.querySelector('.paper-panel--right');
+    const seal = opening.querySelector('.paper-seal');
+    const timing = { duration: 1200, easing: 'cubic-bezier(.65, 0, .25, 1)', fill: 'forwards' };
+    const animations = [
+      left.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-101%)' }], timing),
+      right.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(101%)' }], timing),
+      seal.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, fill: 'forwards' })
+    ];
+    await Promise.allSettled(animations.map(animation => animation.finished));
+  }
+
+  opening.hidden = true;
+  document.body.classList.remove('opening-locked');
+  requestAnimationFrame(() => {
+    document.dispatchEvent(new Event('invitation:opened'));
+  });
+  main.inert = false;
+  nav.inert = false;
+  main.classList.add('is-open');
+  byId('cover-names').focus({ preventScroll: true });
+}, { once: true });

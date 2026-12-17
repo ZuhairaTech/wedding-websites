@@ -7,41 +7,91 @@
   <link rel="stylesheet" href="garden.css">
   <script src="invitation.js" defer></script>
 </head>
-<body>
-  <main class="invitation">
+<body class="opening-locked">
+  <div class="paper-opening" id="paper-opening">
+    <button class="paper-opening-button" id="open-invitation" type="button"
+            aria-controls="mula">
+      <span class="paper-panel paper-panel--left" aria-hidden="true"></span>
+      <span class="paper-panel paper-panel--right" aria-hidden="true"></span>
+      <span class="paper-seal">
+        <span class="paper-initials" id="paper-initials" aria-hidden="true"></span>
+        <span>Buka Jemputan</span>
+      </span>
+    </button>
+  </div>
+
+  <main class="invitation" inert>
     <header class="cover" id="mula">
       <img class="cover-art" src="assets/taman-melur.webp" alt="" width="900" height="1350" fetchpriority="high">
       <div class="cover-copy">
         <p class="eyebrow">Walimatulurus</p>
-        <h1><span data-bride></span><small>&amp;</small><span data-groom></span></h1>
+        <h1 id="cover-names" tabindex="-1"><span data-bride></span><small>&amp;</small><span data-groom></span></h1>
         <time data-date></time>
-        <a class="scroll-link" href="#jemputan">Lihat jemputan ↓</a>
       </div>
     </header>
 
     <div class="garden-flow">
       <section id="jemputan" class="passage" data-reveal>
         <p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-        <h2>Jemputan</h2>
         <p class="hosts" id="hosts"></p>
         <p>Dengan penuh kesyukuran, kami menjemput tuan dan puan sekeluarga ke majlis perkahwinan anakanda kami.</p>
         <p class="couple"><span data-bride></span> &amp; <span data-groom></span></p>
+        <div class="jemputan-meta">
+          <time data-date></time>
+          <span id="time"></span>
+        </div>
+
+        <p class="jemputan-venue">
+          Bertempat di
+          <strong id="venue"></strong>
+        </p>
       </section>
 
       <section id="butiran" class="passage" data-reveal>
-        <h2>Butiran Majlis</h2>
-        <dl class="details">
-          <dt>Tarikh</dt><dd><time data-date></time></dd>
-          <dt>Waktu</dt><dd id="time"></dd>
-          <dt>Tempat</dt><dd id="venue"></dd>
+        <h2>Menjelang Hari Bahagia</h2>
+
+        <dl class="countdown countdown-grid" id="countdown">
+          <div class="countdown-tile">
+            <dt>Hari</dt>
+            <dd data-unit="days">00</dd>
+          </div>
+          <div class="countdown-tile">
+            <dt>Jam</dt>
+            <dd data-unit="hours">00</dd>
+          </div>
+          <div class="countdown-tile">
+            <dt>Minit</dt>
+            <dd data-unit="minutes">00</dd>
+          </div>
+          <div class="countdown-tile">
+            <dt>Saat</dt>
+            <dd data-unit="seconds">00</dd>
+          </div>
         </dl>
+        <p id="countdown-finished" hidden>Hari majlis telah tiba.</p>
+
         <div class="actions">
           <a class="action" id="calendar" target="_blank" rel="noopener noreferrer">Simpan tarikh</a>
-          <a class="action" id="calendar-file" download="walimatulurus.ics">Muat turun .ics</a>
-          <a class="action" id="maps" target="_blank" rel="noopener noreferrer">Google Maps</a>
-          <a class="action" id="waze" target="_blank" rel="noopener noreferrer">Waze</a>
+          <!-- <a class="action" id="calendar-file" download="walimatulurus.ics">Muat turun .ics</a> -->
         </div>
-        <p class="countdown" id="countdown"></p>
+
+        <div class="venue-block">
+          <h3>Lokasi Majlis</h3>
+          <p id="map-venue"></p>
+          <div class="map-picker" role="group" aria-label="Pilih peta lokasi">
+            <button type="button" data-map="google"
+                    aria-controls="venue-map" aria-pressed="true">
+              Google Maps
+            </button>
+            <button type="button" data-map="waze"
+                    aria-controls="venue-map" aria-pressed="false">
+              Waze
+            </button>
+          </div>
+
+          <iframe id="venue-map" title="Peta lokasi majlis"
+                  referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
       </section>
 
       <section id="atur-cara" class="passage" data-reveal>
@@ -74,7 +124,7 @@
     </div>
   </main>
 
-  <nav class="quick-nav" aria-label="Pautan pantas">
+  <nav class="quick-nav" inert aria-label="Pautan pantas">
     <a href="#jemputan">Jemputan</a>
     <a href="#butiran">Butiran</a>
     <a href="#kehadiran">RSVP</a>
