@@ -32,7 +32,7 @@
 
     <div class="garden-flow">
       <section id="jemputan" class="passage" data-reveal>
-        <p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <img class="bismillah" src="assets/bismillah.png" alt="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ" lang="ar" dir="rtl">
         <p class="hosts" id="hosts"></p>
         <p>Dengan penuh kesyukuran, kami menjemput tuan dan puan sekeluarga ke majlis perkahwinan anakanda kami.</p>
         <p class="couple"><span data-bride></span> &amp; <span data-groom></span></p>
@@ -48,7 +48,7 @@
       </section>
 
       <section id="butiran" class="passage" data-reveal>
-        <h2>Menjelang Hari Bahagia</h2>
+        <h3>Menjelang Hari Bahagia</h3>
 
         <dl class="countdown countdown-grid" id="countdown">
           <div class="countdown-tile">
@@ -95,25 +95,66 @@
       </section>
 
       <section id="atur-cara" class="passage" data-reveal>
-        <h2>Atur Cara Majlis</h2>
+        <h3>Atur Cara Majlis</h3>
         <dl class="programme" id="programme"></dl>
-        <h3>Kod Pakaian</h3>
-        <p id="dress-code"></p>
+        <h3>Rona Pilihan</h3>
+        <ul class="dress-swatches" id="dress-code" aria-label="Warna pakaian"></ul>
+        <div class="photo-book" id="photo-book">
+        <h3>Galeri</h3>
+
+        <button class="book-toggle" id="book-turn" type="button"
+                aria-expanded="false" aria-label="Buka album foto">
+          <span class="book-spread" aria-hidden="true">
+            <img class="book-right-page" src="assets/potret-1.jpg" alt="">
+
+            <span class="book-leaf">
+              <img class="book-face book-front" src="assets/potret-2.jpg" alt="">
+              <img class="book-face book-back" src="assets/potret-3.jpg" alt="">
+            </span>
+          </span>
+        </button>
+
+        <p class="book-hint" id="book-hint">Tekan untuk buka album</p>
+      </div>
       </section>
 
-      <section id="kehadiran" class="passage" data-reveal>
-        <h2>Pengesahan Kehadiran</h2>
-        <p id="rsvp-note">Pautan RSVP akan dikongsikan kemudian.</p>
-        <div class="actions">
-          <a id="rsvp" class="action" target="_blank" rel="noopener noreferrer" hidden>Sahkan kehadiran</a>
-          <a id="wishes" class="action" target="_blank" rel="noopener noreferrer" hidden>Tulis ucapan</a>
+      <section id="kehadiran" class="passage" data-reveal
+         aria-labelledby="kehadiran-title">
+        <h3 id="kehadiran-title">Sepatah Kata, Seuntai Doa</h3>
+
+        <div class="wish-stack" role="region" aria-label="Contoh ucapan tetamu"
+            tabindex="0">
+          <figure class="guest-wish">
+            <blockquote>
+              Selamat pengantin baru, Alya dan Idris! Semoga bahagia hingga ke syurga.
+            </blockquote>
+            <figcaption>Farah</figcaption>
+          </figure>
+
+          <figure class="guest-wish">
+            <blockquote>
+              Semoga rumah tangga kalian sentiasa dilimpahi kasih sayang dan keberkatan.
+            </blockquote>
+            <figcaption>Aina &amp; Hakim</figcaption>
+          </figure>
+
+          <figure class="guest-wish">
+            <blockquote>
+              Selamat menempuh hidup baharu. Semoga kalian sentiasa saling menjaga
+              dan menyayangi.
+            </blockquote>
+            <figcaption>Nadia</figcaption>
+          </figure>
         </div>
-      </section>
 
-      <section id="hubungi" class="passage" data-reveal>
-        <h2>Hubungi</h2>
-        <ul class="contacts" id="contacts"></ul>
-        <p id="contact-note">Maklumat untuk dihubungi akan dikongsikan kemudian.</p>
+        <div class="rsvp-reminder">
+          <h3>Belum Sahkan Kehadiran?</h3>
+          <p>Sahkan kehadiran anda dan titipkan ucapan jika sudi.</p>
+          <a id="rsvp" class="action" target="_blank" rel="noopener noreferrer" hidden>
+            Sahkan Kehadiran &amp; Titip Ucapan
+          </a>
+          <p id="rsvp-note">Pautan RSVP akan dikongsikan kemudian.</p>
+        </div>
       </section>
 
       <footer class="passage" data-reveal>
@@ -128,7 +169,6 @@
     <a href="#jemputan">Jemputan</a>
     <a href="#butiran">Butiran</a>
     <a href="#kehadiran">RSVP</a>
-    <a href="#hubungi">Hubungi</a>
   </nav>
 </body>
 </html>

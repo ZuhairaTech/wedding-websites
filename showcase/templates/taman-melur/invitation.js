@@ -14,7 +14,11 @@ const invitation = {
   rsvpFormUrl: '',
   wishesFormUrl: '',
   contacts: [], // Example: { name: 'Wakil keluarga', phone: '+60...' }
-  dressCode: 'Sage, dusty rose dan ivory',
+  dressCode: [
+    { name: 'Sage', color: '#929B78' },
+    { name: 'Dusty rose', color: '#C49A9E' },
+    { name: 'Ivory', color: '#F4E8CF' }
+  ],
   programme: [
     ['12:00 tengah hari', 'Ketibaan tetamu'],
     ['1:00 petang', 'Ketibaan pengantin'],
@@ -55,7 +59,18 @@ invitation.hosts.forEach((name, index) => {
 });
 byId('time').textContent = invitation.timeLabel;
 byId('venue').textContent = invitation.venue;
-byId('dress-code').textContent = invitation.dressCode;
+const dressCode = byId('dress-code');
+
+if (dressCode) {
+  for (const { name, color } of invitation.dressCode) {
+    const swatch = document.createElement('li');
+    swatch.style.setProperty('--swatch-color', color);
+    swatch.setAttribute('aria-label', name);
+    swatch.title = name;
+    dressCode.append(swatch);
+  }
+}
+
 const mapsLink = byId('maps');
 const wazeLink = byId('waze');
 
@@ -125,25 +140,15 @@ for (const [time, description] of invitation.programme) {
   byId('programme').append(makeElement('dt', time), makeElement('dd', description));
 }
 
-for (const { name, phone } of invitation.contacts) {
-  const number = phone.replace(/\D/g, '');
-  if (!number) continue;
-  const entry = makeElement('li', '');
-  const link = makeElement('a', name + ' · WhatsApp');
-  link.href = 'https://wa.me/' + number;
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  entry.append(link);
-  byId('contacts').append(entry);
-}
-byId('contact-note').hidden = byId('contacts').children.length > 0;
+const rsvp = byId('rsvp');
+const rsvpNote = byId('rsvp-note');
+const rsvpUrl = invitation.rsvpFormUrl.trim();
 
-for (const [id, url] of [['rsvp', invitation.rsvpFormUrl], ['wishes', invitation.wishesFormUrl]]) {
-  if (!url) continue;
-  byId(id).href = url;
-  byId(id).hidden = false;
+if (rsvp && rsvpUrl) {
+  rsvp.href = rsvpUrl;
+  rsvp.hidden = false;
+  if (rsvpNote) rsvpNote.hidden = true;
 }
-byId('rsvp-note').hidden = Boolean(invitation.rsvpFormUrl);
 
 function calendarStamp(date) {
   return date.toISOString().replace(/[-:]|\.\d{3}/g, '');
@@ -249,3 +254,25 @@ opener.addEventListener('click', async () => {
   main.classList.add('is-open');
   byId('cover-names').focus({ preventScroll: true });
 }, { once: true });
+
+
+const bookTurn = document.getElementById('book-turn');
+const bookHint = document.getElementById('book-hint');
+
+if (bookTurn) {
+  bookTurn.addEventListener('click', () => {
+    const isOpen = bookTurn.getAttribute('aria-expanded') === 'true';
+
+    bookTurn.setAttribute('aria-expanded', String(!isOpen));
+    bookTurn.setAttribute(
+      'aria-label',
+      isOpen ? 'Buka album foto' : 'Tutup album foto'
+    );
+
+    if (bookHint) {
+      bookHint.textContent = isOpen
+        ? 'Tekan untuk buka album'
+        : 'Tekan untuk tutup album';
+    }
+  });
+}
