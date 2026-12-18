@@ -13,7 +13,11 @@ const invitation = {
   venueLng: 103.56874,
   rsvpFormUrl: '',
   wishesFormUrl: '',
-  contacts: [], // Example: { name: 'Wakil keluarga', phone: '+60...' }
+  musicVideoId: 'UZfw4XOmWcA',
+  contacts: [
+    { name: 'Ahmad bin Hassan', phone: '+60123456789' },
+    { name: 'Noraini binti Ismail', phone: '+60198765432' }
+  ], // Example: { name: 'Wakil keluarga', phone: '+60...' }0
   dressCode: [
     { name: 'Sage', color: '#929B78' },
     { name: 'Dusty rose', color: '#C49A9E' },
@@ -70,9 +74,6 @@ if (dressCode) {
     dressCode.append(swatch);
   }
 }
-
-const mapsLink = byId('maps');
-const wazeLink = byId('waze');
 
 const mapVenue = byId('map-venue');
 if (mapVenue) mapVenue.textContent = invitation.venue;
@@ -174,6 +175,132 @@ const calendar = [
   'END:VEVENT', 'END:VCALENDAR', ''
 ].join('\r\n');
 
+const quickPanel = byId('quick-panel');
+const quickTitle = byId('quick-title');
+const quickNav = document.querySelector('.quick-tools .quick-nav');
+const quickButtons = quickNav.querySelectorAll('button[data-quick]');
+const quickClose = quickPanel.querySelector('.quick-close');
+
+const quickSections = {
+  music: byId('quick-music'),
+  calendar: byId('quick-calendar'),
+  location: byId('quick-location'),
+  contact: byId('quick-contact')
+};
+
+const quickPlayer = byId('quick-player');
+const musicVideoId = invitation.musicVideoId.trim();
+
+quickPlayer.hidden = !musicVideoId;
+byId('quick-music-note').hidden = Boolean(musicVideoId);
+
+byId('quick-google-calendar').href = byId('calendar').href;
+byId('quick-calendar-file').href = URL.createObjectURL(
+  new Blob([calendar], { type: 'text/calendar;charset=utf-8' })
+);
+
+byId('quick-venue').textContent = invitation.venue;
+byId('quick-maps').href = 'https://www.google.com/maps/search/?'
+  + new URLSearchParams({ api: '1', query: invitation.mapQuery });
+byId('quick-waze').href = invitation.wazeUrl;
+
+function makeQuickAction(label, iconClass) {
+  const link = document.createElement('a');
+  link.className = 'action quick-action';
+
+  const icon = document.createElement('i');
+  icon.className = 'fa ' + iconClass;
+  icon.setAttribute('aria-hidden', 'true');
+
+  link.append(icon, makeElement('span', label));
+  return link;
+}
+
+const quickContacts = byId('quick-contact-list');
+
+for (const { name, phone } of invitation.contacts) {
+  const number = phone.replace(/\D/g, '');
+  if (!number) continue;
+
+  const item = document.createElement('li');
+  item.className = 'quick-contact-row';
+
+  const contactName = makeElement('span', name);
+  contactName.className = 'quick-contact-name';
+
+  const actions = document.createElement('div');
+  actions.className = 'quick-contact-actions';
+
+    const whatsapp = makeQuickAction('WhatsApp', 'fa-whatsapp');
+    whatsapp.href = 'https://wa.me/' + number;
+    whatsapp.target = '_blank';
+    whatsapp.rel = 'noopener noreferrer';
+    whatsapp.setAttribute('aria-label', `WhatsApp ${name}`);
+
+    const call = makeQuickAction('Telefon', 'fa-phone');
+    call.href = 'tel:+' + number;
+    call.setAttribute('aria-label', `Telefon ${name}`);
+
+  actions.append(whatsapp, call);
+  item.append(contactName, actions);
+  quickContacts.append(item);
+}
+
+byId('quick-contact-note').hidden = quickContacts.children.length > 0;
+
+let activeQuickButton = null;
+
+function closeQuickPanel(restoreFocus = false) {
+  if (!activeQuickButton) return;
+
+  const previousButton = activeQuickButton;
+  previousButton.setAttribute('aria-expanded', 'false');
+  quickPanel.hidden = true;
+  quickPlayer.removeAttribute('src');
+  activeQuickButton = null;
+
+  if (restoreFocus) previousButton.focus();
+}
+
+for (const button of quickButtons) {
+  button.addEventListener('click', () => {
+    if (activeQuickButton === button) {
+      closeQuickPanel();
+      return;
+    }
+
+    closeQuickPanel();
+
+    const sectionName = button.dataset.quick;
+    for (const [name, section] of Object.entries(quickSections)) {
+      section.hidden = name !== sectionName;
+    }
+
+    quickTitle.textContent = button.textContent.trim();
+    activeQuickButton = button;
+    button.setAttribute('aria-expanded', 'true');
+    quickPanel.hidden = false;
+
+    if (sectionName === 'music' && musicVideoId) {
+      quickPlayer.src = 'https://www.youtube-nocookie.com/embed/'
+        + encodeURIComponent(musicVideoId);
+    }
+
+    quickClose.focus({ preventScroll: true });
+  });
+}
+
+quickClose.addEventListener('click', () => closeQuickPanel(true));
+quickNav.querySelector('a[href="#kehadiran"]').addEventListener('click', () => {
+  closeQuickPanel();
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && activeQuickButton) {
+    closeQuickPanel(true);
+  }
+});
+
 const countdown = byId('countdown');
 
 if (countdown) {
@@ -220,7 +347,7 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
 const opening = byId('paper-opening');
 const opener = byId('open-invitation');
 const main = document.querySelector('.invitation');
-const nav = document.querySelector('.quick-nav');
+const nav = document.querySelector('.quick-tools');
 
 byId('paper-initials').textContent = [invitation.bride, invitation.groom]
   .map(name => Array.from(name.trim())[0] || '')
@@ -275,4 +402,22 @@ if (bookTurn) {
         : 'Tekan untuk tutup album';
     }
   });
+}
+
+const buttonIcons = [
+  ['.quick-nav [data-quick="music"]', 'fa-play-circle-o'],
+  ['.quick-nav [data-quick="calendar"]', 'fa-calendar'],
+  ['.quick-nav [data-quick="location"]', 'fa-map-marker'],
+  ['.quick-nav [data-quick="contact"]', 'fa-address-book-o'],
+  ['.quick-nav a[href="#kehadiran"]', 'fa-envelope-o']
+];
+
+for (const [selector, iconClass] of buttonIcons) {
+  const button = document.querySelector(selector);
+  if (!button) continue;
+
+  const icon = document.createElement('i');
+  icon.className = `fa ${iconClass} quick-nav-icon`;
+  icon.setAttribute('aria-hidden', 'true');
+  button.prepend(icon);
 }

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ms">
 <head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Taman Melur · Jemputan by Zu</title>
@@ -165,10 +166,83 @@
     </div>
   </main>
 
-  <nav class="quick-nav" inert aria-label="Pautan pantas">
-    <a href="#jemputan">Jemputan</a>
-    <a href="#butiran">Butiran</a>
-    <a href="#kehadiran">RSVP</a>
-  </nav>
+  <div class="quick-tools" inert>
+    <div id="quick-panel" class="quick-panel" role="region"
+        aria-labelledby="quick-title" hidden>
+      <button class="quick-close" type="button" aria-label="Tutup panel">×</button>
+      <h2 id="quick-title"></h2>
+
+      <div id="quick-music" class="quick-content" hidden>
+        <iframe id="quick-player"
+                title="Video muzik majlis"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowfullscreen hidden></iframe>
+        <p id="quick-music-note">Video muzik belum tersedia.</p>
+      </div>
+
+      <div id="quick-calendar" class="quick-content actions" hidden>
+        <a class="action" id="quick-calendar-file" target="_blank" rel="noopener noreferrer" download="walimatulurus.ics">
+          <i class="fa fa-apple" aria-hidden="true"></i>
+          <span>Apple Calendar</span>
+        </a>
+        <a class="action" id="quick-google-calendar" target="_blank" rel="noopener noreferrer">
+          <i class="fa fa-calendar" aria-hidden="true"></i>
+          <span>Google Calendar</span>
+        </a>
+      </div>
+
+      <div id="quick-location" class="quick-content" hidden>
+        <p id="quick-venue"></p>
+        <div class="actions">
+          <a class="action quick-action" id="quick-maps"
+            target="_blank" rel="noopener noreferrer">
+            <i class="fa fa-map-marker" aria-hidden="true"></i>
+            <span>Google Maps</span>
+          </a>
+
+          <a class="action quick-action" id="quick-waze"
+            target="_blank" rel="noopener noreferrer">
+            <i class="fa fa-location-arrow" aria-hidden="true"></i>
+            <span>Waze</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="quick-contact" class="quick-content" hidden>
+        <ul id="quick-contact-list" class="contacts"></ul>
+        <p id="quick-contact-note">Maklumat untuk dihubungi akan dikongsikan kemudian.</p>
+      </div>
+    </div>
+
+    <nav class="quick-nav" aria-label="Pautan pantas">
+      <button type="button" data-quick="music"
+              aria-controls="quick-panel" aria-expanded="false">
+        <span>Muzik</span>
+      </button>
+      <button type="button" data-quick="calendar"
+              aria-controls="quick-panel" aria-expanded="false">
+        <span>Kalendar</span>
+      </button>
+      <button type="button" data-quick="location"
+              aria-controls="quick-panel" aria-expanded="false">
+        <span>Lokasi</span>
+        </button>
+      <button type="button" data-quick="contact"
+              aria-controls="quick-panel" aria-expanded="false">
+        <span>Hubungi</span>
+      </button>
+      <a href="#kehadiran"><span>RSVP</span></a>
+    </nav>
+  </div>
+
+  <a class="home" href="../../" aria-label="Kembali ke koleksi"
+    title="Kembali ke koleksi">
+    <svg width="23" height="23" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <path d="m3 10 9-7 9 7M5 9v12h14V9M10 21v-7h4v7"/>
+    </svg>
+  </a>
+
 </body>
 </html>

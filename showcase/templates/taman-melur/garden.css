@@ -165,19 +165,162 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 .programme dt { color: var(--gold); }
 .contacts { list-style: none; padding: 0; }
 .contacts li + li { margin-top: .8rem; }
-.quick-nav {
+
+.quick-tools {
   position: fixed;
+  z-index: 4;
   inset: auto 0 0;
-  z-index: 2;
-  display: flex;
-  justify-content: space-evenly;
   width: min(100%, 34rem);
   margin-inline: auto;
+}
+
+.quick-nav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   padding: .15rem .25rem calc(.15rem + env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
-  background: #faf5e8f5;
+  background: var(--paper);
 }
-.quick-nav a { display: grid; place-items: center; min-height: 44px; padding: .15rem .35rem; font-size: 1rem; text-decoration: none; }
+
+.quick-nav > * {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: .15rem .2rem;
+  border: 0;
+  border-radius: .3rem;
+  background: transparent;
+  color: var(--green);
+  font: inherit;
+  font-size: clamp(.85rem, 3.5vw, 1rem);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.quick-nav button[aria-expanded="true"],
+.quick-nav > *:hover {
+  background: #e8ead8;
+}
+
+.quick-panel {
+  position: relative;
+  max-height: 60svh;
+  overflow: auto;
+  margin: 0 .65rem .5rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--paper);
+  box-shadow: 0 .3rem 1.25rem #37402f26;
+  text-align: center;
+}
+
+.quick-panel h2 {
+  padding-inline: 2rem;
+  color: var(--green);
+  font-size: 1.45rem;
+}
+
+#quick-contact-list {
+  margin: 0;
+}
+
+#quick-contact-list .quick-contact-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .5rem;
+  margin: 0;
+  padding: .65rem 0;
+  text-align: left;
+}
+
+#quick-contact-list .quick-contact-row + .quick-contact-row {
+  border-top: 1px solid var(--line);
+}
+
+.quick-contact-name {
+  overflow-wrap: anywhere;
+}
+
+.quick-contact-actions {
+  display: flex;
+  gap: .35rem;
+}
+
+.quick-contact-actions .action {
+  justify-content: center;
+  padding-inline: clamp(.45rem, 2vw, .85rem);
+  border-radius: .5rem;
+  font-size: .95rem;
+}
+
+@media (max-width: 360px) {
+  #quick-contact-list .quick-contact-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.quick-content {
+  margin-top: .65rem;
+}
+
+.quick-content > .actions {
+  margin-top: .65rem;
+}
+
+.quick-close {
+  position: absolute;
+  top: .25rem;
+  right: .25rem;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  font: inherit;
+  cursor: pointer;
+}
+
+#quick-player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: .4rem;
+}
+
+.quick-icon {
+  display: block;
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.quick-nav > * {
+  align-content: center;
+  gap: .2rem;
+}
+
+.quick-nav-icon {
+  color: var(--gold);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.quick-action {
+  justify-content: center;
+  gap: .35rem;
+}
+
+.quick-action .fa {
+  width: 1.1em;
+  flex-shrink: 0;
+  text-align: center;
+  color: var(--gold);
+}
+
 @keyframes reveal-passage {
   from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: translateY(0); }
@@ -485,4 +628,31 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 
 .rsvp-reminder > * + * {
   margin-top: .6rem;
+}
+
+.home {
+  position: fixed;
+  right: calc(14px + env(safe-area-inset-right, 0px));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid #ad8148;
+  border-radius: 50%;
+  background: #591d2e;
+  color: #fff7ea;
+  box-shadow: 0 3px 10px #35121e55;
+  text-decoration: none;
+}
+
+.home:hover {
+  background: #fff7ea;
+  color: #591d2e;
+}
+
+.home:focus-visible {
+  outline: 2px solid #fff7ea;
+  outline-offset: 3px;
 }
