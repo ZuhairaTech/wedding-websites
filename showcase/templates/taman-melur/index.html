@@ -11,13 +11,10 @@
 <body class="opening-locked">
   <div class="paper-opening" id="paper-opening">
     <button class="paper-opening-button" id="open-invitation" type="button"
-            aria-controls="mula">
+            aria-controls="mula" aria-label="Buka Jemputan">
       <span class="paper-panel paper-panel--left" aria-hidden="true"></span>
       <span class="paper-panel paper-panel--right" aria-hidden="true"></span>
-      <span class="paper-seal">
-        <span class="paper-initials" id="paper-initials" aria-hidden="true"></span>
-        <span>Buka Jemputan</span>
-      </span>
+      <img class="paper-seal" src="assets/initials.png" alt="">
     </button>
   </div>
 
@@ -106,11 +103,11 @@
         <button class="book-toggle" id="book-turn" type="button"
                 aria-expanded="false" aria-label="Buka album foto">
           <span class="book-spread" aria-hidden="true">
-            <img class="book-right-page" src="assets/potret-1.jpg" alt="">
+            <img class="book-right-page" src="gallery/potret-1.jpg" alt="">
 
             <span class="book-leaf">
-              <img class="book-face book-front" src="assets/potret-2.jpg" alt="">
-              <img class="book-face book-back" src="assets/potret-3.jpg" alt="">
+              <img class="book-face book-front" src="gallery/cover.png" alt="">
+              <img class="book-face book-back" src="gallery/potret-3.jpg" alt="">
             </span>
           </span>
         </button>
@@ -149,14 +146,15 @@
         </div>
 
         <div class="rsvp-reminder">
-          <h3>Belum Sahkan Kehadiran?</h3>
-          <p>Sahkan kehadiran anda dan titipkan ucapan jika sudi.</p>
-          <a id="rsvp" class="action" target="_blank" rel="noopener noreferrer" hidden>
-            Sahkan Kehadiran &amp; Titip Ucapan
+          <a id="rsvp" class="action rsvp-button"
+            target="_blank" rel="noopener noreferrer"
+            aria-describedby="rsvp-destination" hidden>
+            Sahkan Kehadiran (RSVP)
+            <i class="fa fa-external-link" aria-hidden="true"></i>
           </a>
+
           <p id="rsvp-note">Pautan RSVP akan dikongsikan kemudian.</p>
         </div>
-      </section>
 
       <footer class="passage" data-reveal>
         <p>Terima kasih atas doa dan kehadiran anda.</p>
@@ -181,11 +179,14 @@
       </div>
 
       <div id="quick-calendar" class="quick-content actions" hidden>
-        <a class="action" id="quick-calendar-file" target="_blank" rel="noopener noreferrer" download="walimatulurus.ics">
+        <a class="action quick-action" id="quick-calendar-file"
+          download="walimatulurus.ics">
           <i class="fa fa-apple" aria-hidden="true"></i>
           <span>Apple Calendar</span>
         </a>
-        <a class="action" id="quick-google-calendar" target="_blank" rel="noopener noreferrer">
+
+        <a class="action quick-action" id="quick-google-calendar"
+          target="_blank" rel="noopener noreferrer">
           <i class="fa fa-calendar" aria-hidden="true"></i>
           <span>Google Calendar</span>
         </a>

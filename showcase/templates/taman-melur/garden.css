@@ -180,6 +180,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   padding: .15rem .25rem calc(.15rem + env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
   background: var(--paper);
+  min-height: calc(64px + env(safe-area-inset-bottom, 0px));
 }
 
 .quick-nav > * {
@@ -374,34 +375,27 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   right: 0;
   background-position: center, right center, center;
 }
-.paper-seal {
-  display: grid;
-  place-content: center;
-  gap: .35rem;
-  width: 8rem;
-  aspect-ratio: 1;
-  border: 4px double #ad9361;
-  border-radius: 50%;
-  background: #fff3dc;
-  color: var(--green);
-  font-size: 1rem;
-  box-shadow: 0 6px 20px #443b294d;
-}
-.paper-initials { font-size: 2rem; font-style: italic; line-height: 1; }
-.opening-locked .cover-copy { visibility: hidden; }
 
+.paper-seal {
+  display: block;
+  width: clamp(7rem, 32vw, 9rem);
+  height: auto;
+}
+
+.opening-locked .cover-copy { visibility: hidden; }
 .countdown-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(.35rem, 2vw, .75rem);
-  width: min(100%, 24rem);
+  width: min(100%, 22rem);
   margin-inline: auto;
+  text-align: center;
 }
 
 .countdown-tile {
   display: flex;
   flex-direction: column;
   gap: .35rem;
+  min-width: 0;
 }
 
 .countdown-tile dt {
@@ -411,22 +405,19 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 }
 
 .countdown-tile dd {
-  display: grid;
-  place-items: center;
-  min-height: clamp(2.9rem, 12vw, 4.25rem);
+  position: relative;
   margin: 0;
-  padding: .25rem .1rem;
-  border: 1px solid var(--line);
-  border-radius: .4rem;
-  background: linear-gradient(
-    to bottom,
-    #fffaf0 0 49%,
-    #dfd3b8 49% 51%,
-    #eeeedd 51% 100%
-  );
   color: var(--green);
-  font: 700 clamp(1.05rem, 5vw, 2rem)/1 system-ui, sans-serif;
+  font: 400 clamp(1.65rem, 7vw, 2.65rem)/1.1 system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
+}
+
+.countdown-tile:not(:last-child) dd::after {
+  content: ":" / "";
+  position: absolute;
+  inset-inline-end: 0;
+  translate: 50% 0;
+  color: var(--gold);
 }
 
 .venue-block {
@@ -597,7 +588,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 }
 
 .wish-stack {
-  max-height: 13rem;
+  max-height: 20rem;
   overflow-y: auto;
   padding-inline: .75rem;
 }
@@ -605,10 +596,6 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 .guest-wish {
   margin: 0;
   padding: .85rem 0;
-}
-
-.guest-wish + .guest-wish {
-  border-top: 1px solid var(--line);
 }
 
 .guest-wish blockquote {
@@ -632,8 +619,11 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 
 .home {
   position: fixed;
-  right: calc(14px + env(safe-area-inset-right, 0px));
-  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  right: max(
+    calc(14px + env(safe-area-inset-right, 0px)),
+    calc((100% - 34rem) / 2 + 14px)
+  );
+  bottom: calc(64px + 10px + env(safe-area-inset-bottom, 0px));
   z-index: 10;
   display: grid;
   place-items: center;
@@ -655,4 +645,31 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 .home:focus-visible {
   outline: 2px solid #fff7ea;
   outline-offset: 3px;
+}
+
+.rsvp-reminder {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.rsvp-reminder .rsvp-button {
+  justify-content: center;
+  gap: .55rem;
+  padding: .55rem 1.15rem;
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--paper);
+}
+
+.rsvp-reminder .rsvp-button:hover {
+  background: var(--ink);
+}
+
+.rsvp-button .fa {
+  font-size: .8em;
+}
+
+.rsvp-destination {
+  margin-top: .35rem;
+  font-size: .85rem;
 }

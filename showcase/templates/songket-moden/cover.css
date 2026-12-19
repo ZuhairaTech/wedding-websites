@@ -60,7 +60,7 @@
   left: 50%;
   top: 50%;
   /* The top edge of the artwork contains the woven strip. */
-  background: url('songket-art.png') top left / calc(var(--band-width) * 8.3) auto repeat-x;
+  background: url('./assets/songket-art.png') top left / calc(var(--band-width) * 8.3) auto repeat-x;
   transform: translate(-50%, -50%) rotate(90deg);
 }
 
@@ -1199,7 +1199,7 @@ body.songket-invitation-page {
   position: absolute;
   inset-block: 0;
   width: 50%;
-  background: #591d2e url('door.png') no-repeat;
+  background: #591d2e url('./assets/door.png') no-repeat;
   background-size: 200% 100%;
   backface-visibility: hidden;
   transition: transform 850ms cubic-bezier(.25, .65, .25, 1);
@@ -1284,7 +1284,7 @@ body.songket-invitation-page {
   position: absolute;
   inset-block: 0;
   width: 50%;
-  background: #591d2e url('door.png') no-repeat;
+  background: #591d2e url('./assets/door.png') no-repeat;
   background-size: 200% 100%;
   backface-visibility: hidden;
   transition: transform var(--door-duration) cubic-bezier(.25, .65, .25, 1);

@@ -11,7 +11,7 @@ const invitation = {
   wazeUrl: 'https://waze.com/ul/hw239kvb7y',
   venueLat: 1.65823,
   venueLng: 103.56874,
-  rsvpFormUrl: '',
+  rsvpFormUrl: 'https://www.lipsum.com/',
   wishesFormUrl: '',
   musicVideoId: 'UZfw4XOmWcA',
   contacts: [
@@ -145,10 +145,10 @@ const rsvp = byId('rsvp');
 const rsvpNote = byId('rsvp-note');
 const rsvpUrl = invitation.rsvpFormUrl.trim();
 
-if (rsvp && rsvpUrl) {
+if (rsvpUrl) {
   rsvp.href = rsvpUrl;
   rsvp.hidden = false;
-  if (rsvpNote) rsvpNote.hidden = true;
+  rsvpNote.hidden = true;
 }
 
 function calendarStamp(date) {
@@ -189,7 +189,39 @@ const quickSections = {
 };
 
 const quickPlayer = byId('quick-player');
-const musicVideoId = invitation.musicVideoId.trim();
+const musicVideoId = (invitation.musicVideoId || '').trim();
+const hasMusic = /^[A-Za-z0-9_-]{11}$/.test(musicVideoId);
+let youtubePlayer = null;
+
+quickPlayer.hidden = !hasMusic;
+byId('quick-music-note').hidden = hasMusic;
+
+if (hasMusic) {
+  const params = new URLSearchParams({
+    enablejsapi: '1',
+    origin: window.location.origin,
+    playsinline: '1',
+    loop: '1',
+    playlist: musicVideoId
+  });
+
+  quickPlayer.src =
+    `https://www.youtube-nocookie.com/embed/${musicVideoId}?${params}`;
+
+  window.onYouTubeIframeAPIReady = () => {
+    new window.YT.Player('quick-player', {
+      events: {
+        onReady(event) {
+          youtubePlayer = event.target;
+        }
+      }
+    });
+  };
+
+  const youtubeApi = document.createElement('script');
+  youtubeApi.src = 'https://www.youtube.com/iframe_api';
+  document.head.append(youtubeApi);
+}
 
 quickPlayer.hidden = !musicVideoId;
 byId('quick-music-note').hidden = Boolean(musicVideoId);
@@ -256,7 +288,6 @@ function closeQuickPanel(restoreFocus = false) {
   const previousButton = activeQuickButton;
   previousButton.setAttribute('aria-expanded', 'false');
   quickPanel.hidden = true;
-  quickPlayer.removeAttribute('src');
   activeQuickButton = null;
 
   if (restoreFocus) previousButton.focus();
@@ -280,12 +311,6 @@ for (const button of quickButtons) {
     activeQuickButton = button;
     button.setAttribute('aria-expanded', 'true');
     quickPanel.hidden = false;
-
-    if (sectionName === 'music' && musicVideoId) {
-      quickPlayer.src = 'https://www.youtube-nocookie.com/embed/'
-        + encodeURIComponent(musicVideoId);
-    }
-
     quickClose.focus({ preventScroll: true });
   });
 }
@@ -349,11 +374,10 @@ const opener = byId('open-invitation');
 const main = document.querySelector('.invitation');
 const nav = document.querySelector('.quick-tools');
 
-byId('paper-initials').textContent = [invitation.bride, invitation.groom]
-  .map(name => Array.from(name.trim())[0] || '')
-  .join(' · ');
-
 opener.addEventListener('click', async () => {
+  youtubePlayer?.playVideo();
+  opener.disabled = true;
+
   opener.disabled = true;
   window.scrollTo({ top: 0, behavior: 'instant' });
 
