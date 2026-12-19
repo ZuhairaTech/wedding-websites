@@ -205,9 +205,6 @@ if (hasMusic) {
     playlist: musicVideoId
   });
 
-  quickPlayer.src =
-    `https://www.youtube-nocookie.com/embed/${musicVideoId}?${params}`;
-
   window.onYouTubeIframeAPIReady = () => {
     new window.YT.Player('quick-player', {
       events: {
@@ -218,13 +215,13 @@ if (hasMusic) {
     });
   };
 
+  quickPlayer.src =
+    `https://www.youtube-nocookie.com/embed/${musicVideoId}?${params}`;
+
   const youtubeApi = document.createElement('script');
   youtubeApi.src = 'https://www.youtube.com/iframe_api';
   document.head.append(youtubeApi);
 }
-
-quickPlayer.hidden = !musicVideoId;
-byId('quick-music-note').hidden = Boolean(musicVideoId);
 
 byId('quick-google-calendar').href = byId('calendar').href;
 byId('quick-calendar-file').href = URL.createObjectURL(
@@ -377,8 +374,6 @@ const nav = document.querySelector('.quick-tools');
 opener.addEventListener('click', async () => {
   youtubePlayer?.playVideo();
   opener.disabled = true;
-
-  opener.disabled = true;
   window.scrollTo({ top: 0, behavior: 'instant' });
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -445,3 +440,45 @@ for (const [selector, iconClass] of buttonIcons) {
   icon.setAttribute('aria-hidden', 'true');
   button.prepend(icon);
 }
+
+(() => {
+  const stack = document.querySelector('#kehadiran .wish-stack');
+  if (!stack || !('IntersectionObserver' in window)) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let timer;
+  let stopped = false;
+
+  function stopScrolling() {
+    stopped = true;
+    window.clearInterval(timer);
+    observer.disconnect();
+  }
+
+  const observer = new IntersectionObserver(([entry]) => {
+    window.clearInterval(timer);
+    if (stopped || entry.intersectionRatio < 0.5 || reducedMotion.matches) return;
+
+    timer = window.setInterval(() => {
+      if (reducedMotion.matches) {
+        window.clearInterval(timer);
+        return;
+      }
+
+      const bottom = stack.scrollHeight - stack.clientHeight;
+
+      if (stack.scrollTop >= bottom - 1) {
+        window.clearInterval(timer);
+        return;
+      }
+
+      stack.scrollTop += 1;
+    }, 65);
+  }, { threshold: 0.5 });
+
+  stack.addEventListener('wheel', stopScrolling, { passive: true });
+  stack.addEventListener('pointerdown', stopScrolling);
+  stack.addEventListener('focusin', stopScrolling);
+
+  observer.observe(stack);
+})();
