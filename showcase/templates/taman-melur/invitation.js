@@ -1,6 +1,8 @@
 const invitation = {
   bride: 'Alya',
   groom: 'Idris',
+  brideFull: 'Alya binti Abu',
+  groomFull: 'Idris bin Ahmad',
   hosts: ['Ahmad bin Hassan', 'Noraini binti Ismail'],
   date: '2027-06-19',
   startTime: '12:00',
@@ -30,6 +32,14 @@ const invitation = {
     ['4:00 petang', 'Majlis bersurai']
   ]
 };
+
+document.querySelectorAll('[data-bride-full]').forEach(node => {
+  node.textContent = invitation.brideFull || invitation.bride;
+});
+
+document.querySelectorAll('[data-groom-full]').forEach(node => {
+  node.textContent = invitation.groomFull || invitation.groom;
+});
 
 const byId = id => document.getElementById(id);
 const couple = invitation.bride + ' & ' + invitation.groom;

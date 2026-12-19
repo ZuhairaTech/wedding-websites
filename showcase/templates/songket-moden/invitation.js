@@ -3,6 +3,8 @@ const invitation = {
   demo: true,
   bride: 'Alya',
   groom: 'Idris',
+  brideFull: 'Alya binti Abu',
+  groomFull: 'Idris bin Ahmad',
   date: '2027-06-19',
   city: 'Kulai',
   venue: 'The Gem Event Space Kulai',
@@ -22,6 +24,14 @@ const invitation = {
     { name: 'Mahathir', phone: '+60111111113' },
   ],
 };
+
+document.querySelectorAll('[data-bride-full]').forEach(node => {
+  node.textContent = invitation.brideFull || invitation.bride;
+});
+
+document.querySelectorAll('[data-groom-full]').forEach(node => {
+  node.textContent = invitation.groomFull || invitation.groom;
+});
 
 const date = document.getElementById('date');
 date.dateTime = invitation.date;

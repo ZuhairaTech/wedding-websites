@@ -1348,3 +1348,25 @@ body.songket-invitation-page {
     transition: none;
   }
 }
+
+#jemputan .invitation-names {
+  display: grid;
+  justify-items: center;
+  gap: .12em;
+  max-width: 100%;
+  margin: 1.4rem auto 0;
+  padding-inline: .25rem;
+  color: inherit;
+  text-align: center;
+  font-size: clamp(1.45rem, 5.5vw, 2.25rem);
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+#jemputan .invitation-names-amp {
+  color: var(--gold, #ddbd86);
+  font-size: .7em;
+  font-style: italic;
+}

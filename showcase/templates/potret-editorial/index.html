@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Potret Editorial · Jemputan by Zu</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="editorial.css">
+  <script src="invitation.js" defer></script>
+</head>
+<body class="opening-locked">
+  <div class="paper-opening" id="paper-opening">
+    <button class="paper-opening-button" id="open-invitation" type="button" aria-controls="mula">
+      <span class="paper-panel paper-panel--left" aria-hidden="true"></span>
+      <span class="paper-panel paper-panel--right" aria-hidden="true"></span>
+      <span class="paper-seal">Buka Jemputan <span aria-hidden="true">↓</span></span>
+    </button>
+  </div>
+
+  <main class="invitation" inert>
+    <header class="cover" id="mula">
+      <img class="cover-art" src="assets/walk.png" alt="" fetchpriority="high">
+      <div class="cover-copy">
+        <p class="eyebrow">Walimatulurus</p>
+        <h1 id="cover-names" tabindex="-1"><span data-bride></span> <em>&amp;</em> <span data-groom></span></h1>
+        <time data-date></time>
+      </div>
+    </header>
+
+    <div class="editorial-flow">
+      <section id="jemputan" class="passage portrait-passage" data-reveal aria-labelledby="jemputan-title">
+        <div class="portrait-pair">
+          <img class="portrait-pair-groom" src="assets/groom.webp"
+              alt="Potret pengantin lelaki" loading="lazy" width="850" height="1275">
+          <img class="portrait-pair-bride" src="assets/bride.webp"
+              alt="Potret pengantin perempuan" loading="lazy" width="850" height="1275">
+        </div>
+        <div class="portrait-copy">
+          <img class="bismillah" src="assets/bismillah.png" alt="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ" lang="ar" dir="rtl">
+          <p class="hosts" id="hosts"></p>
+          <p>Dengan penuh kesyukuran, kami menjemput tuan dan puan sekeluarga ke majlis perkahwinan anakanda kami.</p>
+          <p class="invitation-names">
+            <span data-bride-full></span>
+            <span class="invitation-names-amp">&amp;</span>
+            <span data-groom-full></span>
+          </p>
+        </div>
+        <div class="jemputan-meta">
+          <time data-date></time>
+          <span id="time"></span>
+        </div>
+        <p class="jemputan-venue">Bertempat di <strong id="venue"></strong></p>
+      </section>
+
+      <figure class="feature-photo">
+        <img src="assets/couple.webp" alt="Potret pasangan pengantin" loading="lazy" width="640" height="960">
+      </figure>
+
+      <section id="butiran" class="passage" data-reveal aria-labelledby="countdown-title">
+        <h2 id="countdown-title">Menjelang Hari Bahagia</h2>
+        <dl class="countdown countdown-grid" id="countdown">
+          <div class="countdown-tile"><dt>Hari</dt><dd data-unit="days">00</dd></div>
+          <div class="countdown-tile"><dt>Jam</dt><dd data-unit="hours">00</dd></div>
+          <div class="countdown-tile"><dt>Minit</dt><dd data-unit="minutes">00</dd></div>
+          <div class="countdown-tile"><dt>Saat</dt><dd data-unit="seconds">00</dd></div>
+        </dl>
+        <p id="countdown-finished" hidden>Hari majlis telah tiba.</p>
+        <a class="action" id="calendar" target="_blank" rel="noopener noreferrer">Simpan tarikh</a>
+
+        <div class="venue-block">
+          <h3>Lokasi Majlis</h3>
+          <p id="map-venue"></p>
+          <div class="map-picker" role="group" aria-label="Pilih peta lokasi">
+            <button type="button" data-map="google" aria-controls="venue-map" aria-pressed="true">Google Maps</button>
+            <button type="button" data-map="waze" aria-controls="venue-map" aria-pressed="false">Waze</button>
+          </div>
+          <iframe id="venue-map" title="Peta lokasi majlis" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </section>
+
+      <section id="atur-cara" class="passage" data-reveal aria-labelledby="programme-title">
+        <h2 id="programme-title">Atur Cara Majlis</h2>
+        <dl class="programme" id="programme"></dl>
+        <h3>Rona Pilihan</h3>
+        <ul class="dress-swatches" id="dress-code" aria-label="Warna pakaian"></ul>
+
+        <div class="photo-book">
+          <h3>Galeri</h3>
+          <button class="book-toggle" id="book-turn" type="button" aria-expanded="false" aria-label="Buka album foto">
+            <span class="book-spread" aria-hidden="true">
+              <img class="book-right-page" src="assets/couple.webp" alt="" loading="lazy">
+              <span class="book-leaf">
+                <img class="book-face book-front" src="assets/bride.webp" alt="" loading="lazy">
+                <img class="book-face book-back" src="assets/groom.webp" alt="" loading="lazy">
+              </span>
+            </span>
+          </button>
+          <p class="book-hint" id="book-hint">Tekan untuk buka album</p>
+        </div>
+      </section>
+
+      <section id="kehadiran" class="passage" data-reveal aria-labelledby="kehadiran-title">
+        <h2 id="kehadiran-title">Sepatah Kata, Seuntai Doa</h2>
+        <div class="wish-stack" role="region" aria-label="Contoh ucapan tetamu" tabindex="0">
+          <figure class="guest-wish"><blockquote>Selamat pengantin baru! Semoga bahagia hingga ke syurga.</blockquote><figcaption>Farah</figcaption></figure>
+          <figure class="guest-wish"><blockquote>Semoga rumah tangga kalian sentiasa dilimpahi kasih sayang dan keberkatan.</blockquote><figcaption>Aina &amp; Hakim</figcaption></figure>
+          <figure class="guest-wish"><blockquote>Selamat menempuh hidup baharu. Semoga kalian sentiasa saling menjaga dan menyayangi.</blockquote><figcaption>Nadia</figcaption></figure>
+        </div>
+        <div class="rsvp-reminder">
+          <a id="rsvp" class="action rsvp-button" target="_blank" rel="noopener noreferrer" hidden>
+            Sahkan Kehadiran (RSVP) <i class="fa fa-external-link" aria-hidden="true"></i>
+          </a>
+          <p id="rsvp-note">Pautan RSVP akan dikongsikan kemudian.</p>
+        </div>
+      </section>
+
+      <footer class="passage" data-reveal>
+        <p>Terima kasih atas doa dan kehadiran anda.</p>
+        <p class="couple"><span data-bride></span> &amp; <span data-groom></span></p>
+        <a href="#mula">Kembali ke atas ↑</a>
+      </footer>
+    </div>
+  </main>
+
+  <div class="quick-tools" inert>
+    <div id="quick-panel" class="quick-panel" role="region" aria-labelledby="quick-title" hidden>
+      <button class="quick-close" type="button" aria-label="Tutup panel">×</button>
+      <h2 id="quick-title"></h2>
+      <div id="quick-music" class="quick-content" hidden>
+        <iframe id="quick-player" title="Video muzik majlis" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen hidden></iframe>
+        <p id="quick-music-note">Video muzik belum tersedia.</p>
+      </div>
+      <div id="quick-calendar" class="quick-content actions" hidden>
+        <a class="action quick-action" id="quick-calendar-file" download="walimatulurus.ics"><i class="fa fa-apple" aria-hidden="true"></i> <span>Apple Calendar</span></a>
+        <a class="action quick-action" id="quick-google-calendar" target="_blank" rel="noopener noreferrer"><i class="fa fa-calendar" aria-hidden="true"></i> <span>Google Calendar</span></a>
+      </div>
+      <div id="quick-location" class="quick-content" hidden>
+        <p id="quick-venue"></p>
+        <div class="actions">
+          <a class="action quick-action" id="quick-maps" target="_blank" rel="noopener noreferrer"><i class="fa fa-map-marker" aria-hidden="true"></i> <span>Google Maps</span></a>
+          <a class="action quick-action" id="quick-waze" target="_blank" rel="noopener noreferrer"><i class="fa fa-location-arrow" aria-hidden="true"></i> <span>Waze</span></a>
+        </div>
+      </div>
+      <div id="quick-contact" class="quick-content" hidden>
+        <ul id="quick-contact-list" class="contacts"></ul>
+        <p id="quick-contact-note">Maklumat untuk dihubungi akan dikongsikan kemudian.</p>
+      </div>
+    </div>
+    <nav class="quick-nav" aria-label="Pautan pantas">
+      <button type="button" data-quick="music" aria-controls="quick-panel" aria-expanded="false"><span>Muzik</span></button>
+      <button type="button" data-quick="calendar" aria-controls="quick-panel" aria-expanded="false"><span>Kalendar</span></button>
+      <button type="button" data-quick="location" aria-controls="quick-panel" aria-expanded="false"><span>Lokasi</span></button>
+      <button type="button" data-quick="contact" aria-controls="quick-panel" aria-expanded="false"><span>Hubungi</span></button>
+      <a href="#kehadiran"><span>RSVP</span></a>
+    </nav>
+  </div>
+  <a class="home" href="../../" aria-label="Kembali ke koleksi" title="Kembali ke koleksi"><i class="fa fa-home" aria-hidden="true"></i></a>
+</body>
+</html>
